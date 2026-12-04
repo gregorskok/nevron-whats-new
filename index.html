@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's New — Nevron Platform · Nº 10</title>
+<title>What's New — Nevron Platform · Nº 11</title>
 <style>
   :root {
     --ground: #F4F6FB; --card: #FFFFFF; --ink: #101830; --ink2: #4A5875;
@@ -230,16 +230,16 @@
   <div class="mast-inner">
     <div class="mast-top">
       <span>Nevron Platform · Team Digest</span>
-      <span>Published 20 November 2026 · Every second Friday</span>
+      <span>Published 4 December 2026 · Every second Friday</span>
     </div>
     <div class="mast-main">
       <div>
         <h1>What's new<br>on the platform</h1>
-        <p class="mast-sub">Everything the team shipped between <strong>6 November</strong> and <strong>20 November 2026</strong> — what it does, who it helps, and what’s coming next. In plain language.</p>
+        <p class="mast-sub">Everything the team shipped between <strong>20 November</strong> and <strong>4 December 2026</strong> — what it does, who it helps, and what’s coming next. In plain language.</p>
       </div>
-      <div class="mast-no" aria-hidden="true">Nº10</div>
+      <div class="mast-no" aria-hidden="true">Nº11</div>
     </div>
-    <div class="mast-kpis"><div class="mast-kpi"><b>151</b><span>updates delivered</span></div><div class="mast-kpi"><b>53</b><span>new features</span></div><div class="mast-kpi"><b>42</b><span>fixes</span></div><div class="mast-kpi"><b>5</b><span>platform areas touched</span></div></div>
+    <div class="mast-kpis"><div class="mast-kpi"><b>175</b><span>updates delivered</span></div><div class="mast-kpi"><b>28</b><span>new features</span></div><div class="mast-kpi"><b>33</b><span>fixes</span></div><div class="mast-kpi"><b>6</b><span>platform areas touched</span></div></div>
   </div>
 </header>
 
@@ -249,130 +249,107 @@
     <div class="sec-head"><span class="eyebrow">The big story</span><div class="rule"></div></div>
     <div class="hero-card">
       <div>
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip surface">In-room TV</span><span class="chip qa">In QA</span></div>
-        <h3>Guests with a diet or an allergy get answers they can trust</h3>
-        <p>This cycle every dish can carry its <b>allergens and diet labels</b>, and the guest sees them in the app, on the TV and in the chat. The rule is simple: <b>the AI suggests, staff confirm</b>. Only tags a staff member confirmed ever reach a guest.</p><p>Each dish in Catalogues and Room Care can hold the <b>14 EU allergens</b> (contains or may contain) and six diet labels: vegetarian, vegan, halal-suitable, gluten-free, contains pork and contains alcohol. The AI reads the dish text and drafts the tags. Staff check them on a new admin page, <b>Allergens &amp; diet</b>. Risky dishes are opened one by one. If someone edits the dish text, the tags go back for a new check.</p><p>The same care now covers <b>uploaded PDF menus</b>. Dishes inside a PDF get tags too, and the guest chat runs in a <b>careful mode</b> for a guest with a diet or allergy. It offers only confirmed dishes that fit, and it never says “free of”, “nut-free” or “safe”. A priced PDF section with no recorded dishes (a spa price list, for example) stays hidden from these guests until staff confirm “Nothing to eat or drink here”.</p>
-        <div class="refs"><button class="more" data-f="diet-allergens">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1487">PR #1487</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1507">PR #1507</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1519">PR #1519</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1506">PR #1506</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1495">PR #1495</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1534">PR #1534</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1548">PR #1548</a></div>
+        <div class="tags"><span class="chip surface">In-room TV</span><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>The TV welcome becomes a full arrival: pictures, videos and safety confirmations</h3>
+        <p>The welcome screen on the room TV did one thing: a greeting and one film. This cycle it became a <b>complete arrival moment</b> that hotels build themselves in the admin panel.</p><p>After the greeting the TV now plays a <b>sequence of pictures and videos</b> in the order the hotel drags them: for example a welcome video, then the spa, then the house rules. Each item has its own time, transition and a <b>“Can be skipped”</b> switch.</p><p>Any item can be marked <b>Safety</b>, for example the fire-escape video. A safety item cannot be skipped, and each guest <b>confirms by name</b> on the TV that they saw it. Reception sees who confirmed, and can download a <b>Safety report</b>.</p>
+        <div class="refs"><button class="more" data-f="tv-welcome-sequence-safety">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1677">PR #1677</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1695">PR #1695</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1709">PR #1709</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1722">PR #1722</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1752">PR #1752</a></div>
       </div>
       <div class="hero-side">
-        <ul><li>Guest app menu rows show up to 4 allergen symbols; a tap opens their names and the diet labels</li><li>Vegetarian and vegan dishes get a leaf mark; the dish page shows each allergen as a picture and a name</li><li>“Allergies? Ask our staff” sits next to every order button: cart, room care, chat checkout and reservations</li><li>TV room-service lists, item pages and the cart show allergens too</li><li>“Recommended for you” and the chat follow the confirmed tags; an analytics card shows how many dishes are confirmed</li></ul>
+        <ul><li>A live TV picture stays pinned above the editor, in three sizes or full screen, and updates as staff type</li><li>Reception can write a personal message for one stay; it replaces the standard greeting</li><li>A hotel can show a special screen to named guests (for example VIPs), ahead of the room-type screen</li><li>Guests &amp; Stays gets a “Safety confirmed” column; Rooms &amp; Devices shows which TVs have shown the welcome</li><li>Sites that move from Axon to Nevron Core keep their welcome screen: texts, pictures and videos come over</li></ul>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="sec-head"><span class="eyebrow">Guest privacy</span><div class="rule"></div></div>
-    <h2>Guests control their own data</h2>
+    <div class="sec-head"><span class="eyebrow">Guest app</span><div class="rule"></div></div>
+    <h2>Easier arrival, and branded apps that feel like the hotel&#x27;s own</h2>
     <div class="grid">
       <article class="card">
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">In QA</span></div>
-        <h3>Guests can download or erase their data from the app</h3>
-        <p><b>Privacy choices</b> in the guest app gets a new part, <b>Your data at this hotel</b>, with two buttons: <b>Get a copy</b> and <b>Erase my details</b>. The hotel switches it on as a feature; it is off by default.</p>
-        <div class="refs"><button class="more" data-f="data-copy-erase">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1549">PR #1549</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1536">PR #1536</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1545">PR #1545</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1563">PR #1563</a></div>
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">Ships switched off</span></div>
+        <h3>Fast check-in can start with the guest&#x27;s email and a code</h3>
+        <p>A new way into <b>fast check-in</b>: the guest types their email, enters a <b>6-digit code</b> from their inbox, and the app finds their booking. At the end the guest is <b>already signed in</b>. It ships switched off until Nevron turns it on.</p>
+        <div class="refs"><button class="more" data-f="fast-checkin-email-code">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1769">PR #1769</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1714">PR #1714</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">In QA</span></div>
-        <h3>Visitors and app-account guests get the same privacy place</h3>
-        <p>People who order without a stay (<b>visitors</b>) can now have their data erased: by themselves with <b>Delete my data</b>, or by staff on a new page, <b>Settings &gt; Privacy &gt; Data requests</b>. Guests with a downloadable-app account find <b>Delete my account</b> in the same Privacy &amp; Terms screen.</p>
-        <div class="refs"><button class="more" data-f="visitor-erasure">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1564">PR #1564</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1578">PR #1578</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1486">PR #1486</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1449">PR #1449</a></div>
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip qa">Merged</span></div>
+        <h3>One-hotel branded apps open straight on the hotel</h3>
+        <p>Branded apps made for one hotel (for example Cirus) now open <b>directly on the hotel's start screen</b>, without passing through a hidden list. A <b>My bookings</b> button sits on that screen, and the sign-in picture follows the app's own colours.</p>
+        <div class="refs"><button class="more" data-f="branded-home-hotel">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1745">PR #1745</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1740">PR #1740</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1738">PR #1738</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1751">PR #1751</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1741">PR #1741</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1747">PR #1747</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1746">PR #1746</a></div>
       </article></div>
   </section>
   <section class="section">
     <div class="sec-head"><span class="eyebrow">AI concierge</span><div class="rule"></div></div>
-    <h2>The guest chat gets its facts right</h2>
+    <h2>The chat lets code write the facts</h2>
     <div class="grid">
       <article class="card">
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Website chat</span><span class="chip qa">In QA</span></div>
-        <h3>The chat answers from the facts hotels fill in under Settings</h3>
-        <p>Opening hours, the FAQ and check-in and check-out times from <b>Settings</b> now feed the guest chat on every channel, in the guest's language. These hotel facts win when an uploaded guide says something different.</p>
-        <div class="refs"><button class="more" data-f="chat-settings-facts">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1467">PR #1467</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1535">PR #1535</a></div>
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Website chat</span><span class="chip qa">Merged</span></div>
+        <h3>Diet answers, opening hours and directions are written by code, not guessed</h3>
+        <p>For a guest with an <b>allergy</b>, the chat answer is now built from the hotel's own data: one card per dish with its <b>diet signs and allergen symbols</b>. Every place card also shows <b>today's opening hours</b> and <b>how to get it</b>.</p>
+        <div class="refs"><button class="more" data-f="chat-facts-by-code">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1616">PR #1616</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1634">PR #1634</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1611">PR #1611</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Website chat</span><span class="chip qa">In QA</span></div>
-        <h3>Prices from PDF menus stay with the right dish</h3>
-        <p>The chat used to read hotel PDF menus and price lists as one long text, so prices drifted away from their dishes, worst on two-column pages. On the demo Room Service menu it held the right price for only 39 of 171 dishes. PDFs are now read section by section.</p>
-        <div class="refs"><button class="more" data-f="chat-pdfs">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1489">PR #1489</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1533">PR #1533</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1547">PR #1547</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1468">PR #1468</a></div>
-      </article>
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>A “Talk to staff” card, and clearer answers about orders</h3>
+        <p>When a guest asks for a person, a <b>Talk to staff</b> card appears under the answer. One tap hands the chat to staff. Questions like “where is my order?” now get the fixed My Orders answer.</p>
+        <div class="refs"><button class="more" data-f="chat-talk-to-staff">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1656">PR #1656</a></div>
+      </article></div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">In-room TV</span><div class="rule"></div></div>
+    <h2>Ask guests a question on the room TV</h2>
+    <div class="grid">
       <article class="card">
-        <div class="tags"><span class="chip surface">Guest app</span><span class="chip qa">In QA</span></div>
-        <h3>“Recommended for you” shows real matches</h3>
-        <p>The personal row on the guest app home screen now shows only items that really match one of the guest's interests, and shares its places fairly between them.</p>
-        <div class="refs"><button class="more" data-f="recommended-row">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1469">PR #1469</a></div>
+        <div class="tags"><span class="chip surface">In-room TV</span><span class="chip surface">Admin panel</span><span class="chip qa">First part merged</span></div>
+        <h3>Guest prompts: staff send a short question to room TVs</h3>
+        <p>A new page, <b>Guest feedback &gt; Guest prompts</b>. Staff write a question with stars or their own answers, see it drawn as the TV will show it, and <b>send it now</b> to the whole property or to chosen rooms.</p>
+        <div class="refs"><button class="more" data-f="guest-prompts">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1770">PR #1770</a></div>
       </article></div>
   </section>
   <section class="section">
     <div class="sec-head"><span class="eyebrow">Admin panel</span><div class="rule"></div></div>
-    <h2>Unhappy guests in one list, and a tidier menu</h2>
+    <h2>Help inside the Manager, and faster daily work</h2>
     <div class="grid">
       <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">In QA</span></div>
-        <h3>One Needs attention list for every unhappy guest</h3>
-        <p>Unhappy answers from Pulse Check, the check-out survey and My Mood used to land in three places, and low moods had no follow-up. Now <b>Guest feedback &gt; Needs attention</b> collects them all, sorted by urgency: Overdue, Checks out today, and the rest.</p>
-        <div class="refs"><button class="more" data-f="needs-attention">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1518">PR #1518</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1537">PR #1537</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1508">PR #1508</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1453">PR #1453</a></div>
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>A Product guide for hotel staff, inside the Manager</h3>
+        <p>Every hotel now has <b>System &gt; Product guide</b>. Each article explains a part of the platform step by step, naming every button as the reader's own screen shows it, with pictures of what the guest sees.</p>
+        <div class="refs"><button class="more" data-f="product-guide">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1610">PR #1610</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1635">PR #1635</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1648">PR #1648</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1649">PR #1649</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip dev">In development</span></div>
-        <h3>The hotel admin menu is regrouped and settings live with their modules</h3>
-        <p>The admin menu has new groups: <b>Review center</b>, <b>Entertainment</b>, <b>Info &amp; links</b> and <b>Outreach &amp; social</b>. Settings that hid in a long Settings page now sit in a <b>Settings tab</b> inside their own module.</p>
-        <div class="refs"><button class="more" data-f="admin-menu">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1560">PR #1560</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1550">PR #1550</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1538">PR #1538</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1579">PR #1579</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1559">PR #1559</a></div>
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>Catalogue items in a dense table that fills the screen</h3>
+        <p>The <b>Catalogs items</b> tab now shows items as a <b>compact table</b> that uses the whole window, with search, filters by column name, a category chip and a meter beside the tabs.</p>
+        <div class="refs"><button class="more" data-f="catalogs-table">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1669">PR #1669</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1719">PR #1719</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip surface">Guest app</span><span class="chip qa">In QA</span></div>
-        <h3>A personal note in the guest sign-in email</h3>
-        <p>When reception presses <b>Send sign-in link</b> on a stay, a small window lets them add a personal note of up to 200 characters. The email now also follows the hotel's own language.</p>
-        <div class="refs"><button class="more" data-f="signin-email">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1473">PR #1473</a></div>
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>AI content changes show what else they change, and Undo is exact</h3>
+        <p>When the Nevron AI plans a text change, the approver now sees <b>which other languages it re-translates</b> and how many hand-written translations it replaces. <b>Undo</b> puts back exactly what was there, in every language.</p>
+        <div class="refs"><button class="more" data-f="ai-changes-honest">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1668">PR #1668</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1655">PR #1655</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1717">PR #1717</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1681">PR #1681</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1654">PR #1654</a></div>
       </article></div>
   </section>
   <section class="section">
-    <div class="sec-head"><span class="eyebrow">Digital Signage &amp; TV</span><div class="rule"></div></div>
-    <h2>Signage that is easier to check and stays current</h2>
+    <div class="sec-head"><span class="eyebrow">Integrations &amp; under the hood</span><div class="rule"></div></div>
+    <h2>Stronger connections and steadier TVs</h2>
     <div class="grid">
       <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip surface">In-room TV</span><span class="chip qa">Ready to deploy</span></div>
-        <h3>See a slide full-size, and TV tiles show playlist changes live</h3>
-        <p>In a playlist's Manage window, a click on an image slide now opens the <b>full-size picture</b>. On the TV, a slideshow opened from a dashboard tile now <b>picks up changes at once</b> instead of playing the old copy until someone reopens the tile.</p>
-        <div class="refs"><button class="more" data-f="signage-preview-refresh">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1585">PR #1585</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1583">PR #1583</a></div>
-      </article></div>
-  </section>
-  <section class="section">
-    <div class="sec-head"><span class="eyebrow">Integrations</span><div class="rule"></div></div>
-    <h2>MEWS, closer to certification</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="tags"><span class="chip surface">Integrations</span><span class="chip qa">In QA</span></div>
-        <h3>The MEWS connection fixes found in pre-certification tests</h3>
-        <p>A round of fixes from the MEWS pre-checks. The <b>history import</b> of a new MEWS hotel now really starts and keeps all its stays, <b>cancelled bookings</b> never become stays, and staff see a clear “MEWS is busy” message instead of an error.</p>
-        <div class="refs"><button class="more" data-f="mews-hardening">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1531">PR #1531</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1558">PR #1558</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1572">PR #1572</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1544">PR #1544</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1513">PR #1513</a></div>
-      </article></div>
-  </section>
-  <section class="section">
-    <div class="sec-head"><span class="eyebrow">Nevron &amp; under the hood</span><div class="rule"></div></div>
-    <h2>Groundwork for what comes next</h2>
-    <div class="grid">
-      <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip dev">In development</span></div>
-        <h3>Coming: hotel staff change their content from their own Claude</h3>
-        <p>The <b>Nevron AI action layer</b> is built and <b>switched off everywhere</b>. When it is turned on, a hotel manager can ask their own AI app (for example Claude) to change Catalogues or Room Care, see the change first, and approve it.</p>
-        <div class="refs"><button class="more" data-f="ai-action-layer">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1448">PR #1448</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1463">PR #1463</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1464">PR #1464</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1480">PR #1480</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1503">PR #1503</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1504">PR #1504</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1505">PR #1505</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1539">PR #1539</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1521">PR #1521</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1592">PR #1592</a></div>
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>ChatGPT and Claude connections are signed and end honestly</h3>
+        <p>Hotel staff who connect their own <b>ChatGPT or Claude</b> to Nevron now see true states in <b>Manager &gt; AI connections</b>. A connection that nobody used for <b>30 days</b> ends by itself.</p>
+        <div class="refs"><button class="more" data-f="ai-connections">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1716">PR #1716</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1632">PR #1632</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1597">PR #1597</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1718">PR #1718</a></div>
       </article>
       <article class="card">
-        <div class="tags"><span class="chip surface">Global Admin</span><span class="chip qa">In QA</span></div>
-        <h3>Nevron can compare hotels side by side</h3>
-        <p>A new Global Admin page shows <b>business numbers per hotel</b> next to each other: arrivals, guest-nights, occupancy, orders and card payments. A deleted hotel keeps its history.</p>
-        <div class="refs"><button class="more" data-f="business-ledger">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1488">PR #1488</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1516">PR #1516</a></div>
-      </article>
-      <article class="card">
-        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip surface">Staff app</span><span class="chip qa">In QA</span></div>
-        <h3>Staff logins now expire after 30 days</h3>
-        <p>New staff logins in the admin panel and the staff app last <b>30 days</b> instead of practically forever, and an old, unused login door is closed.</p>
-        <div class="refs"><button class="more" data-f="security-logins">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1483">PR #1483</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1574">PR #1574</a></div>
+        <div class="tags"><span class="chip surface">PMS Hub</span><span class="chip surface">In-room TV</span><span class="chip qa">Merged</span></div>
+        <h3>PMS syncs and TV boxes behave more reliably</h3>
+        <p>The <b>MEWS</b> connection never gets stuck when a hotel connects or disconnects, and its notices are never lost. Android <b>TV boxes keep one identity</b>, so they no longer appear twice.</p>
+        <div class="refs"><button class="more" data-f="pms-tv-reliability">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1667">PR #1667</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1666">PR #1666</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1607">PR #1607</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1630">PR #1630</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1737">PR #1737</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1657">PR #1657</a></div>
       </article></div>
   </section>
 
   <section class="section">
     <div class="sec-head"><span class="eyebrow">Also fixed</span><div class="rule"></div></div>
     <h2>Smaller fixes worth knowing about</h2>
-    <div class="fixes"><div class="fix"><div><b>The admin home trend lines are real</b>: New guests and Occupancy now draw true day-by-day figures instead of an invented ramp. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1586">#1586</a></div></div><div class="fix"><div><b>Manager no longer sends people to the sign-in page</b> after it quietly renews their login. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1584">#1584</a></div></div><div class="fix"><div><b>Signage “Video duration” works</b>, and switches that did nothing are gone. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1559">#1559</a></div></div><div class="fix"><div><b>The chat stops saying who the guest is</b> and no longer promises booking times it cannot keep. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1451">#1451</a></div></div><div class="fix"><div><b>Fixed chat lines</b> like “please confirm with our staff” use the curated translation before English. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1562">#1562</a></div></div><div class="fix"><div><b>My Mood emails staff only for unhappy faces</b>, not for every answer. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1453">#1453</a></div></div><div class="fix"><div><b>The TV “channel unavailable” message</b> now shows above the loading dots, not behind them. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1494">#1494</a></div></div><div class="fix"><div><b>The staff app delete-account screen</b> says “wait 15 minutes” after too many wrong passwords. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1540">#1540</a></div></div><div class="fix"><div><b>The on-site server installer</b> checks the Global Admin password with the same rules as the system. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1546">#1546</a></div></div><div class="fix"><div><b>A website-scraper re-send can no longer overwrite a different hotel</b>. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1587">#1587</a></div></div><div class="fix"><div><b>Background jobs visit only hotels with work</b>, so the system stays quick as hotel numbers grow. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1532">#1532</a></div></div><div class="fix"><div><b>Spanish texts stay complete</b>: 118 new texts translated and the new menu labels curated. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1581">#1581</a></div></div></div>
+    <div class="fixes"><div class="fix"><div><b>The guest form is shorter</b>: prefix, birthday and nationality are optional, and Edit guest opens on the first click. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1739">#1739</a></div></div><div class="fix"><div><b>Guest titles show as “Dr.”</b>, not the stored key “dr”. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1734">#1734</a></div></div><div class="fix"><div><b>The guest app works on old smart-TV browsers</b>, for example Samsung signage screens. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1671">#1671</a></div></div><div class="fix"><div><b>The room TV refreshes</b> when a stay starts or ends at hotels without a PMS. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1622">#1622</a></div></div><div class="fix"><div><b>Staff can open, list and delete past stays</b> again. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1623">#1623</a></div></div><div class="fix"><div><b>Media library search works</b> inside the picker window, and folder problems are fixed. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1720">#1720</a></div></div><div class="fix"><div><b>The hotel export download</b> no longer disappears before it is saved. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1758">#1758</a></div></div><div class="fix"><div><b>“Translate all”</b> and the background translation no longer overwrite each other. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1633">#1633</a></div></div><div class="fix"><div><b>The level-2 admin menu is quieter</b>, with entries aligned under their folder. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1606">#1606</a></div></div><div class="fix"><div><b>Demo hotels keep their home-screen rows in order</b>, also after a re-send. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1617">#1617</a></div></div><div class="fix"><div><b>Background jobs and feedback pages load faster</b>: they read the database once, not once per hotel or room. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1631">#1631</a></div></div></div>
   </section>
 
   <section class="section">
@@ -381,16 +358,16 @@
     <p class="sec-note">A snapshot of the board today — not everything here lands in the next edition.</p>
     <div class="pipe">
       <div class="pipe-col col-ready">
-        <h3><span class="dot g"></span>Ready to deploy<span class="cnt">3</span></h3>
-        <ul><li><b>Digital Signage</b> full-size slide view and live refresh on TV tiles</li><li><b>Hostfulness index</b> and the <b>Manager sign-in</b> fix</li><li>5 items in total</li></ul>
+        <h3><span class="dot g"></span>Merged this cycle<span class="cnt">4</span></h3>
+        <ul><li><b>TV welcome</b> sequence and safety confirmations</li><li><b>Product guide</b> in the Manager</li><li><b>Fast check-in by email</b> (switched off until Nevron turns it on)</li><li>61 features and fixes in total</li></ul>
       </div>
       <div class="pipe-col col-qa">
-        <h3><span class="dot a"></span>In QA on preprod<span class="cnt">5</span></h3>
-        <ul><li><b>Guest feedback package</b> (Pulse, Mood, Surveys) and the <b>Manager re-structure</b></li><li><b>Guest Identity Platform</b> and <b>30-day staff logins</b></li><li><b>Staff App V1</b> for ship operations</li><li><b>Reviews management</b>, <b>Unified Guest Messaging</b>, <b>Online payments</b>, <b>Notifications center</b></li><li>80 items in total are waiting for sign-off</li></ul>
+        <h3><span class="dot a"></span>Being built in parts<span class="cnt">3</span></h3>
+        <ul><li><b>Guest prompts</b> on the room TV: admin page and Send now are in; the TV side follows</li><li><b>Fast check-in</b>: the remaining parts before the switch goes on</li><li><b>Cirus branded app</b>: first Android test build on preprod</li></ul>
       </div>
       <div class="pipe-col col-dev">
-        <h3><span class="dot b"></span>In development<span class="cnt">5</span></h3>
-        <ul><li><b>Hotel admin menu re-structure</b> (last phases) and the <b>Nevron AI action layer</b></li><li><b>Guest chat rework</b> and <b>Analytics 2.0</b></li><li><b>Nevron Staff</b> store launch and the <b>offline installation</b> rollout</li><li><b>Nevron Ware → Core migration</b> and the <b>Elektronček–GIS</b> integration</li><li>19 items in total are in progress</li></ul>
+        <h3><span class="dot b"></span>Planned (plans written this cycle)<span class="cnt">4</span></h3>
+        <ul><li><b>My Room on the room TV</b></li><li><b>Alarm announcements on room TVs</b> (emergency alerts)</li><li><b>Company sign-in</b> for staff beside the password</li><li><b>Operator console</b> logins</li></ul>
       </div></div>
   </section>
 
@@ -398,25 +375,25 @@
     <div class="sec-head"><span class="eyebrow">The numbers</span><div class="rule"></div></div>
     <h2>This cycle in figures</h2>
     <div class="numbers">
-      <div class="stat-stack"><div class="stat"><b>151</b><span>PRs merged</span></div><div class="stat"><b>278</b><span>commits</span></div><div class="stat"><b>730k</b><span>lines touched</span></div><div class="stat"><b>2</b><span>contributors</span></div></div>
+      <div class="stat-stack"><div class="stat"><b>175</b><span>PRs merged</span></div><div class="stat"><b>639</b><span>commits</span></div><div class="stat"><b>595k</b><span>lines touched</span></div><div class="stat"><b>2</b><span>contributors</span></div></div>
       <div class="chart-card">
         <h3>Where the work happened</h3>
-        <p class="sub">Lines of code touched per platform area, 6 – 20 November</p>
-        <div class="bar-row" data-tip="426,174 lines · 3,899 files"><span class="bar-label">Backend</span><div class="bar-track"><div class="bar" style="--w:100.0%"></div></div><span class="bar-val">426.2k</span></div><div class="bar-row" data-tip="102,246 lines · 1,107 files"><span class="bar-label">Admin panel</span><div class="bar-track"><div class="bar" style="--w:24.0%"></div></div><span class="bar-val">102.2k</span></div><div class="bar-row" data-tip="17,974 lines · 270 files"><span class="bar-label">Guest app</span><div class="bar-track"><div class="bar" style="--w:4.2%"></div></div><span class="bar-val">18.0k</span></div><div class="bar-row" data-tip="4,116 lines · 33 files"><span class="bar-label">PMS Hub</span><div class="bar-track"><div class="bar" style="--w:1.0%"></div></div><span class="bar-val">4.1k</span></div><div class="bar-row" data-tip="1,922 lines · 44 files"><span class="bar-label">TV client</span><div class="bar-track"><div class="bar" style="--w:0.5%"></div></div><span class="bar-val">1.9k</span></div>
+        <p class="sub">Lines of code touched per platform area, 20 November – 4 December</p>
+        <div class="bar-row" data-tip="242,476 lines · 1,907 files"><span class="bar-label">Backend</span><div class="bar-track"><div class="bar" style="--w:100.0%"></div></div><span class="bar-val">242.5k</span></div><div class="bar-row" data-tip="31,432 lines · 341 files"><span class="bar-label">Admin panel</span><div class="bar-track"><div class="bar" style="--w:13.0%"></div></div><span class="bar-val">31.4k</span></div><div class="bar-row" data-tip="16,137 lines · 141 files"><span class="bar-label">TV client</span><div class="bar-track"><div class="bar" style="--w:6.7%"></div></div><span class="bar-val">16.1k</span></div><div class="bar-row" data-tip="12,746 lines · 172 files"><span class="bar-label">Guest app</span><div class="bar-track"><div class="bar" style="--w:5.3%"></div></div><span class="bar-val">12.7k</span></div><div class="bar-row" data-tip="3,188 lines · 20 files"><span class="bar-label">PMS Hub</span><div class="bar-track"><div class="bar" style="--w:1.3%"></div></div><span class="bar-val">3.2k</span></div><div class="bar-row" data-tip="50 lines · 6 files"><span class="bar-label">Website chat</span><div class="bar-track"><div class="bar" style="--w:0.0%"></div></div><span class="bar-val">50</span></div>
         <details>
           <summary>View as table</summary>
-          <table><tr><th>Area</th><th>Lines touched</th><th>Files</th></tr><tr><td>Backend</td><td>426,174</td><td>3,899</td></tr><tr><td>Admin panel</td><td>102,246</td><td>1,107</td></tr><tr><td>Guest app</td><td>17,974</td><td>270</td></tr><tr><td>PMS Hub</td><td>4,116</td><td>33</td></tr><tr><td>TV client</td><td>1,922</td><td>44</td></tr></table>
+          <table><tr><th>Area</th><th>Lines touched</th><th>Files</th></tr><tr><td>Backend</td><td>242,476</td><td>1,907</td></tr><tr><td>Admin panel</td><td>31,432</td><td>341</td></tr><tr><td>TV client</td><td>16,137</td><td>141</td></tr><tr><td>Guest app</td><td>12,746</td><td>172</td></tr><tr><td>PMS Hub</td><td>3,188</td><td>20</td></tr><tr><td>Website chat</td><td>50</td><td>6</td></tr></table>
         </details>
       </div>
     </div>
-    <div class="bug-line"><span>🐛 Bugs reported this cycle: <b>7</b> — 0 critical, 0 high, 4 medium, 3 low</span><span>Bugs closed on the board: <b>2</b> — most of this cycle's 42 fixes are waiting in QA</span><span>Open backlog: <b>110</b></span><span>Top contributor by volume: <b>Aljaž Gračnar</b> (143 PRs)</span></div>
+    <div class="bug-line"><span>Top contributor by volume: <b>Aljaž Gračnar</b> (173 PRs)</span></div>
   </section>
 
   <div class="draft-note"><b>Generated automatically.</b> This edition was produced by the bi-weekly digest pipeline. Want something changed, added, or explained differently? Open Claude Code and say so — the edition will be regenerated.</div>
 
   <footer class="foot">
-    <p><b>How this report is made:</b> merged pull requests and commits from the platform repository, plus the Dev and Bugs boards on Monday, rewritten in plain language. “Lines touched” measures activity, not app size; a large share this cycle is translations and automated tests. Finished work goes to preprod QA first, where 80 items are waiting for sign-off, which is why only 2 bugs read as closed while 42 fixes shipped. On the board, <b>Guest Pulse Check</b> and <b>Early check-in</b> moved to Done this cycle, and the old guest chat engine was fully removed now that every hotel runs on the new chat. Two contributors this cycle — Aljaž Gračnar and Gregor Skok. The next edition is published on 4 December 2026.</p>
-    <p>Nevron Platform Digest · Nº 10 · published 20 November 2026</p>
+    <p><b>How this report is made:</b> merged pull requests and commits from the platform repository, rewritten in plain language. The Monday board snapshot was not available this cycle, so the pipeline is built from git alone and the bug counts are left out. “Lines touched” measures activity, not app size. About two thirds of this cycle's merges were internal: the tooling that builds features in planned parts, and the sales brief and its checks. They are not listed here. Two contributors this cycle — Aljaž Gračnar and Gregor Skok. The next edition is published on 18 December 2026.</p>
+    <p>Nevron Platform Digest · Nº 11 · published 4 December 2026</p>
   </footer>
 </main>
 
@@ -440,78 +417,66 @@
 
 <script>
   var FEATURES = {
-  "diet-allergens": {
-    "title": "Guests with a diet or an allergy get answers they can trust",
+  "tv-welcome-sequence-safety": {
+    "title": "The TV welcome becomes a full arrival: pictures, videos and safety confirmations",
     "tags": [
-      [
-        "surface",
-        "Guest app"
-      ],
-      [
-        "surface",
-        "Admin panel"
-      ],
       [
         "surface",
         "In-room TV"
       ],
       [
+        "surface",
+        "Admin panel"
+      ],
+      [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "The AI drafts tags from the dish name and description, with a fixed monthly cost limit per hotel. Staff confirm a screen at a time, and risky dishes one by one. Only confirmed tags are shown. For PDF menus, the same check runs on the dishes the system found in the file. The chat stays in careful mode for the rest of the conversation once a guest names a diet or allergy, and switches it off only on a clear “that's not for me”. Allergen names were checked against official lists in each language, for example Turkish.",
-    "use": "A guest with a nut allergy asks the chat for a dinner idea. The chat offers only dishes that staff confirmed without nuts, says “please confirm with our staff”, and never calls a dish “safe”. In the app the guest sees the nut symbol on two desserts and skips them.",
+    "how": "In Dashboards &gt; Welcome screen, staff add pictures and videos from the media library to the Video step and drag them into order. Each item gets seconds (empty means automatic: a picture 10 seconds, a video to its end), a transition and a skip switch. One switch loops the whole sequence, unless an item is marked Safety. A safety item gets its own safety text. With “Show at every TV power-on” on, the welcome returns each time the TV is switched on. Older TVs that cannot play a sequence keep playing the first video.",
+    "use": "A resort must prove that every guest saw the fire-safety instructions. The hotel adds its evacuation video as a Safety item. Each guest confirms by name on the TV on arrival. At the end of the week, the duty manager downloads the Safety report from Guests &amp; Stays instead of collecting signatures at the desk.",
     "who": [
       [
         "guest",
         "Guests",
-        "Clear allergen and diet information on every screen, and no risky promises from the chat."
+        "A warm, personal welcome with the hotel's own pictures and films, and important safety information they cannot miss."
       ],
       [
         "staff",
         "Hotels",
-        "The AI does the first pass; staff only check and confirm, and stay in control of what guests see."
+        "Marketing builds the arrival story without help; reception gets proof of safety confirmations without paper."
       ],
       [
         "nevron",
         "Nevron",
-        "A strong, legally careful answer to a question every hotel and every guest with an allergy asks."
+        "A strong selling point for resorts and regulated properties, and an easier move for sites that come from Axon."
       ]
     ],
     "refs": [
       [
-        "PR #1487",
-        "https://github.com/NevronCore/nevron-core/pull/1487"
+        "PR #1677",
+        "https://github.com/NevronCore/nevron-core/pull/1677"
       ],
       [
-        "PR #1507",
-        "https://github.com/NevronCore/nevron-core/pull/1507"
+        "PR #1695",
+        "https://github.com/NevronCore/nevron-core/pull/1695"
       ],
       [
-        "PR #1519",
-        "https://github.com/NevronCore/nevron-core/pull/1519"
+        "PR #1709",
+        "https://github.com/NevronCore/nevron-core/pull/1709"
       ],
       [
-        "PR #1506",
-        "https://github.com/NevronCore/nevron-core/pull/1506"
+        "PR #1722",
+        "https://github.com/NevronCore/nevron-core/pull/1722"
       ],
       [
-        "PR #1495",
-        "https://github.com/NevronCore/nevron-core/pull/1495"
-      ],
-      [
-        "PR #1534",
-        "https://github.com/NevronCore/nevron-core/pull/1534"
-      ],
-      [
-        "PR #1548",
-        "https://github.com/NevronCore/nevron-core/pull/1548"
+        "PR #1752",
+        "https://github.com/NevronCore/nevron-core/pull/1752"
       ]
     ]
   },
-  "data-copy-erase": {
-    "title": "Guests can download or erase their data from the app",
+  "fast-checkin-email-code": {
+    "title": "Fast check-in can start with the guest's email and a code",
     "tags": [
       [
         "surface",
@@ -523,93 +488,93 @@
       ],
       [
         "qa",
-        "In QA"
+        "Ships switched off"
       ]
     ],
-    "how": "“Get a copy” saves one file with the guest's details, stays, orders, requests, answers, consent records and app use at this hotel. “Erase my details” erases them at this hotel only. With an email on file, both need a 6-digit code sent by email. If the stay is still running or a card bill is open, the erase waits and runs on the first day nothing is open. Erasure clears names and contact details but keeps orders and payment records, so revenue and analytics stay correct. It now also covers feedback cases, staff bells, email logs and early check-in requests.",
-    "use": "After check-out, a guest asks to be forgotten. They tap Erase my details, type the code from their email, and the app tells them their details at this hotel are erased.",
+    "how": "The guest confirms their email with a code. Only then does the system look for their stay: a stay they already have, a PMS booking under that email, or a stay the hotel created. A hotel without a PMS can let guests register a stay themselves, with a daily limit. If a check-in cannot start, the guest sees one plain reason in their own language. The confirmation email gets a Sign in button that opens the same stay on any phone. In the admin panel, Stays shows “Self-registered” and “Needs a room” marks, and Analytics &gt; Guests shows the fast check-in funnel.",
+    "use": "A guest booked by phone and never got a stay number. Before arrival they open fast check-in, type their email, enter the code, fill in their details and land in the app signed in. Reception sees the stay marked Self-registered and assigns a room.",
     "who": [
       [
         "guest",
         "Guests",
-        "They exercise their data rights themselves, without writing to the hotel."
+        "No stay number to look for: an email they know and a code is enough."
       ],
       [
         "staff",
         "Hotels",
-        "GDPR requests are handled correctly with no manual work; Analytics shows how many copies and erasures were requested."
+        "More guests finish check-in before arrival; the funnel shows where they stop."
       ]
     ],
     "refs": [
       [
-        "PR #1549",
-        "https://github.com/NevronCore/nevron-core/pull/1549"
+        "PR #1769",
+        "https://github.com/NevronCore/nevron-core/pull/1769"
       ],
       [
-        "PR #1536",
-        "https://github.com/NevronCore/nevron-core/pull/1536"
-      ],
-      [
-        "PR #1545",
-        "https://github.com/NevronCore/nevron-core/pull/1545"
-      ],
-      [
-        "PR #1563",
-        "https://github.com/NevronCore/nevron-core/pull/1563"
+        "PR #1714",
+        "https://github.com/NevronCore/nevron-core/pull/1714"
       ]
     ]
   },
-  "visitor-erasure": {
-    "title": "Visitors and app-account guests get the same privacy place",
+  "branded-home-hotel": {
+    "title": "One-hotel branded apps open straight on the hotel",
     "tags": [
       [
         "surface",
         "Guest app"
       ],
       [
-        "surface",
-        "Admin panel"
-      ],
-      [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "Staff search an email, see what would be erased, confirm, and every erasure is logged with who, when and why. An unpaid order blocks it. A visitor confirms with an emailed code and is signed out. Deleting an app account now also anonymises the guest at every linked hotel. Emails a guest types in stay “unconfirmed” until an emailed code proves them.",
-    "use": "A café visitor who ordered once by phone emails the hotel to be removed. Reception finds the email on Data requests, checks the preview and erases it in one click.",
+    "how": "When the app starts on a phone that remembers its home hotel, it goes straight to the hotel's Guest / Visitor screen, which appears sooner. The app logo stays until that screen is drawn, so nothing flashes. Reopening the app during a stay goes straight to the dashboard. The menu's way back returns to the hotel's start screen. On Android, the first start-up screen now shows a sharp logo.",
+    "use": "A guest opens the Cirus app for the second time. It goes straight to the hotel, with their booking under My bookings, and the whole app looks like Cirus from the first second.",
     "who": [
       [
         "guest",
-        "Guests and visitors",
-        "One clear place in the app to remove their data."
+        "Guests",
+        "A faster start and an app that looks and behaves like the hotel's own."
       ],
       [
         "staff",
         "Hotels",
-        "A logged, safe way to answer erasure requests from people who never stayed."
+        "Their own app feels finished, which matters in store reviews."
       ]
     ],
     "refs": [
       [
-        "PR #1564",
-        "https://github.com/NevronCore/nevron-core/pull/1564"
+        "PR #1745",
+        "https://github.com/NevronCore/nevron-core/pull/1745"
       ],
       [
-        "PR #1578",
-        "https://github.com/NevronCore/nevron-core/pull/1578"
+        "PR #1740",
+        "https://github.com/NevronCore/nevron-core/pull/1740"
       ],
       [
-        "PR #1486",
-        "https://github.com/NevronCore/nevron-core/pull/1486"
+        "PR #1738",
+        "https://github.com/NevronCore/nevron-core/pull/1738"
       ],
       [
-        "PR #1449",
-        "https://github.com/NevronCore/nevron-core/pull/1449"
+        "PR #1751",
+        "https://github.com/NevronCore/nevron-core/pull/1751"
+      ],
+      [
+        "PR #1741",
+        "https://github.com/NevronCore/nevron-core/pull/1741"
+      ],
+      [
+        "PR #1747",
+        "https://github.com/NevronCore/nevron-core/pull/1747"
+      ],
+      [
+        "PR #1746",
+        "https://github.com/NevronCore/nevron-core/pull/1746"
       ]
     ]
   },
-  "chat-settings-facts": {
-    "title": "The chat answers from the facts hotels fill in under Settings",
+  "chat-facts-by-code": {
+    "title": "Diet answers, opening hours and directions are written by code, not guessed",
     "tags": [
       [
         "surface",
@@ -621,36 +586,40 @@
       ],
       [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "“Is the pool open now?” is worked out from the hotel's clock and weekly hours, also for hours past midnight. Changes in Settings reach the chat at once. Each restaurant, bar or spa item in a catalogue can now also have its own weekly opening hours, with up to three time slots per day, set on the item's form.",
-    "use": "At 23:30 a guest asks if the bar is still open. The bar closes at 01:00, so the chat says yes and gives the closing time.",
+    "how": "When a guest names an allergy and asks about food, the system picks the dishes, shows their marks and adds one staff sentence. A dish that conflicts with the allergy is never shown. When nothing fits, the guest gets the hotel's own places and the menu link. Opening hours are worked out from the place's hours and the hotel's time zone, with an open or closed dot. The hotel's phone, email and address from Settings appear as a contact box. The website chat and messaging channels get the same facts as text, and staff see the same lines in the Manager's conversation view.",
+    "use": "A guest with a gluten intolerance asks “what can I have for dinner?”. The chat shows three dishes with their marks, the restaurant's hours tonight and “Please ask our staff”, and never shows the pasta with wheat.",
     "who": [
       [
         "guest",
         "Guests",
-        "Correct opening times, at any hour, in their language."
+        "Answers they can trust, with the facts they need on one card."
       ],
       [
         "staff",
         "Hotels",
-        "Change a time once in Settings and the chat follows; no guide to re-upload."
+        "Fewer wrong promises from the AI; the facts come from what staff entered."
       ]
     ],
     "refs": [
       [
-        "PR #1467",
-        "https://github.com/NevronCore/nevron-core/pull/1467"
+        "PR #1616",
+        "https://github.com/NevronCore/nevron-core/pull/1616"
       ],
       [
-        "PR #1535",
-        "https://github.com/NevronCore/nevron-core/pull/1535"
+        "PR #1634",
+        "https://github.com/NevronCore/nevron-core/pull/1634"
+      ],
+      [
+        "PR #1611",
+        "https://github.com/NevronCore/nevron-core/pull/1611"
       ]
     ]
   },
-  "chat-pdfs": {
-    "title": "Prices from PDF menus stay with the right dish",
+  "chat-talk-to-staff": {
+    "title": "A “Talk to staff” card, and clearer answers about orders",
     "tags": [
       [
         "surface",
@@ -658,81 +627,73 @@
       ],
       [
         "surface",
-        "Website chat"
+        "Admin panel"
       ],
       [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "Each PDF section is read with its own layout, and the chat also uses sections it used to skip. A price check no longer cuts a true price the hotel wrote just because a similar app item has another price. The chat says “order it yourself in the app” only when the item can really be ordered there.",
-    "use": "A guest asks “What does a massage cost?”. The chat gives the price printed next to that massage in the spa PDF, not the price of the line next to it.",
+    "how": "The card shows only when hand-over to staff is allowed and not already on. After a tap it shows “request sent”. The chat also knows which My Room requests a guest cannot make right now, so a visitor without a stay is no longer told to use the app for a room request. Analytics &gt; Chatbot gets a tile for how often the card is shown and used.",
+    "use": "A guest writes “can I speak to someone?”. The card appears, the guest taps it, and reception picks up the conversation in the Manager.",
     "who": [
       [
         "guest",
         "Guests",
-        "Prices they can rely on."
+        "A clear way to reach a person, without hunting for a button."
       ],
       [
         "staff",
         "Hotels",
-        "Fewer guests at reception quoting a wrong price the chat gave them."
+        "They see how often guests want a human, and the AI stops sending visitors the wrong way."
       ]
     ],
     "refs": [
       [
-        "PR #1489",
-        "https://github.com/NevronCore/nevron-core/pull/1489"
-      ],
-      [
-        "PR #1533",
-        "https://github.com/NevronCore/nevron-core/pull/1533"
-      ],
-      [
-        "PR #1547",
-        "https://github.com/NevronCore/nevron-core/pull/1547"
-      ],
-      [
-        "PR #1468",
-        "https://github.com/NevronCore/nevron-core/pull/1468"
+        "PR #1656",
+        "https://github.com/NevronCore/nevron-core/pull/1656"
       ]
     ]
   },
-  "recommended-row": {
-    "title": "“Recommended for you” shows real matches",
+  "guest-prompts": {
+    "title": "Guest prompts: staff send a short question to room TVs",
     "tags": [
       [
         "surface",
-        "Guest app"
+        "In-room TV"
+      ],
+      [
+        "surface",
+        "Admin panel"
       ],
       [
         "qa",
-        "In QA"
+        "First part merged"
       ]
     ],
-    "how": "Each item is compared with each single interest, food preference and booking, and keeps its best match. Before, everything was averaged, so an odd item could rank above a real match. A weak match is never shown just to fill the row; one big interest can no longer take every place.",
-    "use": "A guest who likes hiking and wine sees a hiking trail and a wine tasting, not a wheelchair rental.",
+    "how": "The editor has three parts: the question, the answers and the behaviour, with translations and buttons that insert the guest's name or room. Before sending, staff see how many rooms the question will reach and why some will not. After sending, a Delivery page shows each room: sent, received, shown and answered, with the guest's answer. Nevron switches the feature on per hotel; it is off by default. The TV side and scheduled sends follow in the next parts.",
+    "use": "On the second evening of a conference, the event manager asks every room “How was today's programme?” with five stars, and reads the answers on the Delivery page the same night.",
     "who": [
       [
         "guest",
         "Guests",
-        "Suggestions that make sense for them."
+        "Give feedback with the TV remote, without an app or a form."
       ],
       [
         "staff",
         "Hotels",
-        "The row sells the hotel's offers to the guests most likely to book them."
+        "Quick, targeted questions with a live view of who answered."
       ]
     ],
     "refs": [
       [
-        "PR #1469",
-        "https://github.com/NevronCore/nevron-core/pull/1469"
+        "PR #1770",
+        "https://github.com/NevronCore/nevron-core/pull/1770"
       ]
     ]
   },
-  "needs-attention": {
-    "title": "One Needs attention list for every unhappy guest",
+  "product-guide": {
+    "title": "A Product guide for hotel staff, inside the Manager",
     "tags": [
       [
         "surface",
@@ -740,134 +701,169 @@
       ],
       [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "A case opens under its row: staff pick it up, add a note, reply in the guest app chat, and close it with an outcome. A case nobody picks up in time goes to a backup person. Guests are also asked less: at most one hotel question per day across the survey, Pulse Check and the My Mood pop-up, and none while their complaint is still open. A new Guest sentiment analytics view shows the trend.",
-    "use": "A guest taps a sad face on My Mood in the morning. The duty manager sees it under “Checks out today”, replies in the chat, and offers a late check-out before the guest leaves.",
-    "who": [
-      [
-        "guest",
-        "Guests",
-        "Their complaint gets an answer before they leave, and they are not asked the same thing three times."
-      ],
-      [
-        "staff",
-        "Hotels",
-        "One list to work through instead of three screens."
-      ]
-    ],
-    "refs": [
-      [
-        "PR #1518",
-        "https://github.com/NevronCore/nevron-core/pull/1518"
-      ],
-      [
-        "PR #1537",
-        "https://github.com/NevronCore/nevron-core/pull/1537"
-      ],
-      [
-        "PR #1508",
-        "https://github.com/NevronCore/nevron-core/pull/1508"
-      ],
-      [
-        "PR #1453",
-        "https://github.com/NevronCore/nevron-core/pull/1453"
-      ]
-    ]
-  },
-  "admin-menu": {
-    "title": "The hotel admin menu is regrouped and settings live with their modules",
-    "tags": [
-      [
-        "surface",
-        "Admin panel"
-      ],
-      [
-        "dev",
-        "In development"
-      ]
-    ],
-    "how": "Examples: Digital Signage is now Playlists | Settings, with clear number limits; Banners and My Mood have their own Settings tabs; AI Assistants has tabs for AI activity and AI connections. 18 menu labels got clearer wording (Dashboard is now Home). Old links and bookmarks forward to the new place. A wrong number is now refused with a clear message instead of being changed quietly. More phases follow before the full menu is done.",
-    "use": "A manager wants to change how long each signage picture shows. They open Digital Signage, click Settings, and find it there, not under Settings &gt; TV.",
+    "how": "The guide is built from the same source as Nevron's Product Brief, without the sales parts. It covers selling and ordering, guests and stays, the room TV and screens, and the rest of the hotel features. A Slovenian Manager opens the Slovenian guide; any other language gets English. Every staff member sees it, also with few permissions. It holds nothing that only Nevron or Global Admin can see or change.",
+    "use": "A new receptionist must set up a menu in Catalogues. They open Product guide &gt; Catalogues and menus and follow the steps, without calling Nevron support.",
     "who": [
       [
         "staff",
         "Hotels",
-        "Less hunting for settings; each one is where its feature is."
+        "Answers in the product itself, in their language, always up to date."
       ],
       [
         "nevron",
         "Nevron",
-        "Faster onboarding and demos, and fewer “where do I set this?” support calls."
+        "Fewer support questions, and one source for sales and help texts."
       ]
     ],
     "refs": [
       [
-        "PR #1560",
-        "https://github.com/NevronCore/nevron-core/pull/1560"
+        "PR #1610",
+        "https://github.com/NevronCore/nevron-core/pull/1610"
       ],
       [
-        "PR #1550",
-        "https://github.com/NevronCore/nevron-core/pull/1550"
+        "PR #1635",
+        "https://github.com/NevronCore/nevron-core/pull/1635"
       ],
       [
-        "PR #1538",
-        "https://github.com/NevronCore/nevron-core/pull/1538"
+        "PR #1648",
+        "https://github.com/NevronCore/nevron-core/pull/1648"
       ],
       [
-        "PR #1579",
-        "https://github.com/NevronCore/nevron-core/pull/1579"
-      ],
-      [
-        "PR #1559",
-        "https://github.com/NevronCore/nevron-core/pull/1559"
+        "PR #1649",
+        "https://github.com/NevronCore/nevron-core/pull/1649"
       ]
     ]
   },
-  "signin-email": {
-    "title": "A personal note in the guest sign-in email",
+  "catalogs-table": {
+    "title": "Catalogue items in a dense table that fills the screen",
     "tags": [
       [
         "surface",
         "Admin panel"
-      ],
-      [
-        "surface",
-        "Guest app"
       ],
       [
         "qa",
-        "In QA"
+        "Merged"
       ]
     ],
-    "how": "The note appears under the sign-in button in the email and is not stored in the email log. Hotels that changed this email keep their own text; hotels that switched it off stay off.",
-    "use": "Reception sends the link with “Welcome back, Ms Novak, your favourite room 214 is ready.”",
+    "how": "Instead of large cards, each item is one row. Staff search by name, filter each column, and see more items at once without scrolling.",
+    "use": "A restaurant manager with 200 dishes finds every dessert without an allergen mark in a few seconds, and fixes them one after another.",
     "who": [
-      [
-        "guest",
-        "Guests",
-        "A warmer, personal welcome in their hotel's language."
-      ],
       [
         "staff",
         "Hotels",
-        "A personal touch with no extra tool."
+        "Large menus are much faster to check and edit."
       ]
     ],
     "refs": [
       [
-        "PR #1473",
-        "https://github.com/NevronCore/nevron-core/pull/1473"
+        "PR #1669",
+        "https://github.com/NevronCore/nevron-core/pull/1669"
+      ],
+      [
+        "PR #1719",
+        "https://github.com/NevronCore/nevron-core/pull/1719"
       ]
     ]
   },
-  "signage-preview-refresh": {
-    "title": "See a slide full-size, and TV tiles show playlist changes live",
+  "ai-changes-honest": {
+    "title": "AI content changes show what else they change, and Undo is exact",
     "tags": [
       [
         "surface",
         "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "Each step on the plan page shows a short line, for example “Also re-translates 7 languages. Replaces 2 hand-written translations.”, before anyone approves. The AI now reads every text it can change before changing it. Undo plans are listed in AI activity, and a second Undo is no longer refused.",
+    "use": "A manager asks the AI to shorten the spa description. Before approving, they see it would replace their hand-written German text, so they approve only the English change.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "No surprises in other languages, and a safe way back."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1668",
+        "https://github.com/NevronCore/nevron-core/pull/1668"
+      ],
+      [
+        "PR #1655",
+        "https://github.com/NevronCore/nevron-core/pull/1655"
+      ],
+      [
+        "PR #1717",
+        "https://github.com/NevronCore/nevron-core/pull/1717"
+      ],
+      [
+        "PR #1681",
+        "https://github.com/NevronCore/nevron-core/pull/1681"
+      ],
+      [
+        "PR #1654",
+        "https://github.com/NevronCore/nevron-core/pull/1654"
+      ]
+    ]
+  },
+  "ai-connections": {
+    "title": "ChatGPT and Claude connections are signed and end honestly",
+    "tags": [
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "When someone disconnects inside ChatGPT or Claude, the app does not tell Nevron. Now a sign-in connection that its app has not used for 30 days counts as ended, everywhere at once, and a nightly clean-up closes it with the reason written down. ChatGPT and Claude also sign in with their own published, signed identity, so Nevron knows which app is calling. The table of AI apps, a hotelier guide (English and Slovenian) and the listing pack are ready.",
+    "use": "A manager connected Claude in October and stopped using it. In December the list shows the connection as ended, not “Active”, and the hotel's data is no longer reachable through it.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "A truthful list of what can reach their data."
+      ],
+      [
+        "nevron",
+        "Nevron",
+        "Safer connections and the material needed for the app listings."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1716",
+        "https://github.com/NevronCore/nevron-core/pull/1716"
+      ],
+      [
+        "PR #1632",
+        "https://github.com/NevronCore/nevron-core/pull/1632"
+      ],
+      [
+        "PR #1597",
+        "https://github.com/NevronCore/nevron-core/pull/1597"
+      ],
+      [
+        "PR #1718",
+        "https://github.com/NevronCore/nevron-core/pull/1718"
+      ]
+    ]
+  },
+  "pms-tv-reliability": {
+    "title": "PMS syncs and TV boxes behave more reliably",
+    "tags": [
+      [
+        "surface",
+        "PMS Hub"
       ],
       [
         "surface",
@@ -875,222 +871,47 @@
       ],
       [
         "qa",
-        "Ready to deploy"
+        "Merged"
       ]
     ],
-    "how": "An eye icon shows on hover; Esc or X closes the popup and the Manage window stays open. On the TV, a changed playlist is swapped in and the show continues where it was, instead of restarting at slide 1. Duration and transition changes are now also picked up.",
-    "use": "Marketing removes an expired promotion from the lobby playlist. The TVs stop showing it within moments, with no one walking to the screens.",
+    "how": "A full PMS sync now finishes only when every batch is stored, cuts over-long values instead of losing the guest, and no longer checks out departed guests again on every sync. An Android TV box first reports a temporary ID and later its real one; the system now links both to the same TV, keeps its room, and shows one Identifier column. A hotel cannot claim another hotel's box by typing its ID.",
+    "use": "After a power cut, a box in room 214 restarts with a new temporary ID. It stays linked to room 214 instead of appearing as a new, unassigned TV.",
     "who": [
       [
         "staff",
         "Hotels",
-        "They can check a slide before it goes live, and changes reach the screens straight away."
-      ],
-      [
-        "guest",
-        "Guests",
-        "No outdated offers on the screen."
-      ]
-    ],
-    "refs": [
-      [
-        "PR #1585",
-        "https://github.com/NevronCore/nevron-core/pull/1585"
-      ],
-      [
-        "PR #1583",
-        "https://github.com/NevronCore/nevron-core/pull/1583"
-      ]
-    ]
-  },
-  "mews-hardening": {
-    "title": "The MEWS connection fixes found in pre-certification tests",
-    "tags": [
-      [
-        "surface",
-        "Integrations"
-      ],
-      [
-        "qa",
-        "In QA"
-      ]
-    ],
-    "how": "Large imports are sent in small queued pieces, guests first. A charge MEWS refuses is final and shows MEWS's reason. After a PMS Hub update, connections no longer show “Disconnected” for hours (this affected every PMS type and switched fast check-in to no-PMS mode). A second booking for the same guest keeps its own stay.",
-    "use": "A new MEWS hotel connects. Its last months of stays appear in Core the same day, and fast check-in finds the right booking.",
-    "who": [
-      [
-        "staff",
-        "Hotels",
-        "A MEWS connection that works from day one."
+        "Fewer stray TVs and no missing guests after a sync."
       ],
       [
         "nevron",
         "Nevron",
-        "The open items on the certification list are closing."
+        "Fewer support cases, and progress toward MEWS certification."
       ]
     ],
     "refs": [
       [
-        "PR #1531",
-        "https://github.com/NevronCore/nevron-core/pull/1531"
+        "PR #1667",
+        "https://github.com/NevronCore/nevron-core/pull/1667"
       ],
       [
-        "PR #1558",
-        "https://github.com/NevronCore/nevron-core/pull/1558"
+        "PR #1666",
+        "https://github.com/NevronCore/nevron-core/pull/1666"
       ],
       [
-        "PR #1572",
-        "https://github.com/NevronCore/nevron-core/pull/1572"
+        "PR #1607",
+        "https://github.com/NevronCore/nevron-core/pull/1607"
       ],
       [
-        "PR #1544",
-        "https://github.com/NevronCore/nevron-core/pull/1544"
+        "PR #1630",
+        "https://github.com/NevronCore/nevron-core/pull/1630"
       ],
       [
-        "PR #1513",
-        "https://github.com/NevronCore/nevron-core/pull/1513"
-      ]
-    ]
-  },
-  "ai-action-layer": {
-    "title": "Coming: hotel staff change their content from their own Claude",
-    "tags": [
-      [
-        "surface",
-        "Admin panel"
+        "PR #1737",
+        "https://github.com/NevronCore/nevron-core/pull/1737"
       ],
       [
-        "dev",
-        "In development"
-      ]
-    ],
-    "how": "Every change is first tried in a dry run and shown as before and after. Nothing happens until a person with the right permission approves the plan. Every change is logged and can be undone within 30 days. Staff connect their AI app with a personal key tied to one hotel and one person. Nevron has a switch to freeze it all at once.",
-    "use": "A manager types “Add a vegan burger at 14 EUR to the Room Service menu” in Claude, gets a plan card, checks it and approves. The dish appears in the app.",
-    "who": [
-      [
-        "staff",
-        "Hotels",
-        "Content changes in plain words, with approval and Undo."
-      ],
-      [
-        "nevron",
-        "Nevron",
-        "A new add-on to sell; analytics show which hotels use it."
-      ]
-    ],
-    "refs": [
-      [
-        "PR #1448",
-        "https://github.com/NevronCore/nevron-core/pull/1448"
-      ],
-      [
-        "PR #1463",
-        "https://github.com/NevronCore/nevron-core/pull/1463"
-      ],
-      [
-        "PR #1464",
-        "https://github.com/NevronCore/nevron-core/pull/1464"
-      ],
-      [
-        "PR #1480",
-        "https://github.com/NevronCore/nevron-core/pull/1480"
-      ],
-      [
-        "PR #1503",
-        "https://github.com/NevronCore/nevron-core/pull/1503"
-      ],
-      [
-        "PR #1504",
-        "https://github.com/NevronCore/nevron-core/pull/1504"
-      ],
-      [
-        "PR #1505",
-        "https://github.com/NevronCore/nevron-core/pull/1505"
-      ],
-      [
-        "PR #1539",
-        "https://github.com/NevronCore/nevron-core/pull/1539"
-      ],
-      [
-        "PR #1521",
-        "https://github.com/NevronCore/nevron-core/pull/1521"
-      ],
-      [
-        "PR #1592",
-        "https://github.com/NevronCore/nevron-core/pull/1592"
-      ]
-    ]
-  },
-  "business-ledger": {
-    "title": "Nevron can compare hotels side by side",
-    "tags": [
-      [
-        "surface",
-        "Global Admin"
-      ],
-      [
-        "qa",
-        "In QA"
-      ]
-    ],
-    "how": "Every night the system writes one row per hotel per day. Card payments stay per currency and are never added up across currencies. Separately, a prospect's demo link opened by Nevron staff for a test no longer counts as the prospect watching the tour.",
-    "use": "Before a renewal call, sales opens the page and compares the hotel's in-app orders this month with last month.",
-    "who": [
-      [
-        "nevron",
-        "Nevron",
-        "Real usage numbers for sales, renewals and churn warnings, without opening each hotel."
-      ]
-    ],
-    "refs": [
-      [
-        "PR #1488",
-        "https://github.com/NevronCore/nevron-core/pull/1488"
-      ],
-      [
-        "PR #1516",
-        "https://github.com/NevronCore/nevron-core/pull/1516"
-      ]
-    ]
-  },
-  "security-logins": {
-    "title": "Staff logins now expire after 30 days",
-    "tags": [
-      [
-        "surface",
-        "Admin panel"
-      ],
-      [
-        "surface",
-        "Staff app"
-      ],
-      [
-        "qa",
-        "In QA"
-      ]
-    ],
-    "how": "Before closing the old door, the team checked that nothing used it: no stored keys and no calls in 7 days, on preprod and production. Logins made before the update are not affected yet. Security checks that only counted problems now refuse them.",
-    "use": "A former employee's phone still holds a staff login. After 30 days it stops working by itself.",
-    "who": [
-      [
-        "staff",
-        "Hotels",
-        "Less risk from lost phones and old accounts."
-      ],
-      [
-        "nevron",
-        "Nevron",
-        "A cleaner answer in hotel security reviews."
-      ]
-    ],
-    "refs": [
-      [
-        "PR #1483",
-        "https://github.com/NevronCore/nevron-core/pull/1483"
-      ],
-      [
-        "PR #1574",
-        "https://github.com/NevronCore/nevron-core/pull/1574"
+        "PR #1657",
+        "https://github.com/NevronCore/nevron-core/pull/1657"
       ]
     ]
   }

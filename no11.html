@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's New — Nevron Platform · Nº 11</title>
+<style>
+  :root {
+    --ground: #F4F6FB; --card: #FFFFFF; --ink: #101830; --ink2: #4A5875;
+    --muted: #7C88A5; --line: #DCE3F0;
+    --accent: #0063D7; --accent-text: #0059C2;
+    --accent-soft: rgba(0, 99, 215, 0.08); --accent-tint: #E9F1FC;
+    --green: #1E8A4C; --green-soft: rgba(30, 138, 76, 0.10); --green-tint: #EAF5EE;
+    --amber: #B26E00; --amber-soft: rgba(178, 110, 0, 0.10); --amber-tint: #FBF3E4;
+    --navy: #00012B; --navy-ink: #EAF0FC; --navy-muted: #8E9BC4;
+    --radius: 10px;
+    --sans: "Segoe UI Variable Display", "Segoe UI", "Avenir Next", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #070B22; --card: #0E1432; --ink: #E7ECF8; --ink2: #A6B1CC;
+      --muted: #6E7A99; --line: #26304F;
+      --accent: #3E86E8; --accent-text: #8AB8F8;
+      --accent-soft: rgba(62, 134, 232, 0.14); --accent-tint: #101B44;
+      --green: #33A96B; --green-soft: rgba(51, 169, 107, 0.16); --green-tint: #0D2130;
+      --amber: #BB8628; --amber-soft: rgba(187, 134, 40, 0.16); --amber-tint: #1E1A2E;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #070B22; --card: #0E1432; --ink: #E7ECF8; --ink2: #A6B1CC;
+    --muted: #6E7A99; --line: #26304F;
+    --accent: #3E86E8; --accent-text: #8AB8F8;
+    --accent-soft: rgba(62, 134, 232, 0.14); --accent-tint: #101B44;
+    --green: #33A96B; --green-soft: rgba(51, 169, 107, 0.16); --green-tint: #0D2130;
+    --amber: #BB8628; --amber-soft: rgba(187, 134, 40, 0.16); --amber-tint: #1E1A2E;
+  }
+  :root[data-theme="light"] {
+    --ground: #F4F6FB; --card: #FFFFFF; --ink: #101830; --ink2: #4A5875;
+    --muted: #7C88A5; --line: #DCE3F0;
+    --accent: #0063D7; --accent-text: #0059C2;
+    --accent-soft: rgba(0, 99, 215, 0.08); --accent-tint: #E9F1FC;
+    --green: #1E8A4C; --green-soft: rgba(30, 138, 76, 0.10); --green-tint: #EAF5EE;
+    --amber: #B26E00; --amber-soft: rgba(178, 110, 0, 0.10); --amber-tint: #FBF3E4;
+  }
+
+  body { background: var(--ground); color: var(--ink); font-family: var(--sans);
+         font-size: 16px; line-height: 1.6; margin: 0; }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  .masthead {
+    background: var(--navy);
+    background-image: radial-gradient(1100px 420px at 82% -8%, rgba(0, 99, 215, 0.38), transparent 68%),
+                      radial-gradient(700px 320px at 8% 118%, rgba(0, 99, 215, 0.20), transparent 70%);
+    color: var(--navy-ink); padding: 52px 24px 0;
+  }
+  .mast-inner { max-width: 1040px; margin: 0 auto; }
+  .mast-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--navy-muted); border-bottom: 1px solid rgba(142, 155, 196, 0.28); padding-bottom: 14px; }
+  .mast-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 40px 0 8px; flex-wrap: wrap; }
+  .mast-main h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.025em;
+    font-weight: 750; margin: 0 0 18px; text-wrap: balance; }
+  .mast-sub { max-width: 46ch; margin: 0; color: #C0CBE8; font-size: 17px; }
+  .mast-sub strong { color: #FFFFFF; font-weight: 650; }
+  .mast-no { font-family: var(--mono); font-size: clamp(72px, 11vw, 128px); line-height: 0.9; font-weight: 700;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(142, 155, 196, 0.55); user-select: none; flex-shrink: 0; }
+  .mast-kpis { display: flex; gap: 0; flex-wrap: wrap; border-top: 1px solid rgba(142, 155, 196, 0.28); margin-top: 30px; }
+  .mast-kpi { padding: 18px 36px 22px 0; }
+  .mast-kpi + .mast-kpi { padding-left: 36px; border-left: 1px solid rgba(142, 155, 196, 0.22); }
+  .mast-kpi b { display: block; font-size: 30px; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #FFFFFF; }
+  .mast-kpi span { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-muted); }
+
+  .page { max-width: 1040px; margin: 0 auto; padding: 20px 24px 72px; }
+  .section { margin-top: 56px; }
+
+  .part-band {
+    margin-top: 72px;
+    background: var(--navy);
+    background-image: radial-gradient(700px 260px at 88% -30%, rgba(0, 99, 215, 0.42), transparent 70%);
+    color: var(--navy-ink); border-radius: var(--radius);
+    padding: 34px 36px 32px;
+    box-shadow: 0 14px 34px -22px rgba(0, 10, 60, 0.55);
+  }
+  .part-band .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #6E9FE8; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+  .part-band .kicker::after { content: ""; flex: 1; height: 1px; background: rgba(142, 155, 196, 0.35); }
+  .part-band h2 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 750; letter-spacing: -0.02em;
+    margin: 0 0 6px; color: #FFFFFF; text-wrap: balance; }
+  .part-band .dates { font-family: var(--mono); font-size: 13px; color: var(--navy-muted); margin-bottom: 0; }
+  .part-band .lead { color: #C0CBE8; font-size: 15.5px; margin: 14px 0 0; max-width: 78ch; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .sec-head .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent-text); white-space: nowrap; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .section h2 { font-size: 27px; font-weight: 720; letter-spacing: -0.015em; margin: 6px 0 6px; text-wrap: balance; }
+  .sec-note { color: var(--ink2); margin: 0 0 22px; max-width: 72ch; }
+
+  .hero-card {
+    background: linear-gradient(135deg, var(--accent-tint) 0%, var(--card) 78%);
+    border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius);
+    padding: 30px 32px; margin-top: 22px;
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px;
+    box-shadow: 0 10px 28px -18px rgba(0, 30, 90, 0.28);
+  }
+  .hero-card h3 { font-size: 23px; font-weight: 720; letter-spacing: -0.01em; margin: 10px 0 12px; text-wrap: balance; }
+  .hero-card p { color: var(--ink2); margin: 0 0 14px; }
+  .hero-side { border-left: 1px solid var(--line); padding-left: 28px; align-self: center; }
+  .hero-side ul { list-style: none; margin: 0; padding: 0; }
+  .hero-side li { padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14.5px; color: var(--ink2); display: flex; gap: 10px; }
+  .hero-side li:last-child { border-bottom: 0; }
+  .hero-side li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .card h3 { font-size: 17.5px; font-weight: 680; letter-spacing: -0.005em; margin: 2px 0 0; text-wrap: balance; }
+  .card p { color: var(--ink2); font-size: 14.5px; margin: 0; flex: 1; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.surface { color: var(--accent-text); border-color: transparent; background: var(--accent-soft); }
+  .chip.ready   { color: var(--green); border-color: transparent; background: var(--green-soft); }
+  .chip.qa      { color: var(--amber); border-color: transparent; background: var(--amber-soft); }
+  .refs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .ref { font-family: var(--mono); font-size: 11.5px; padding: 3px 9px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent-text); }
+  .ref:hover { text-decoration: none; filter: brightness(0.92); }
+  .more { font-family: var(--sans); font-size: 12.5px; font-weight: 650; letter-spacing: 0.01em;
+    background: var(--accent); color: #FFFFFF; border: 0; border-radius: 999px;
+    padding: 6px 15px; cursor: pointer; margin-right: 4px; transition: filter 0.15s; }
+  .more:hover { filter: brightness(1.12); }
+  .more::after { content: " \2192"; }
+
+  .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 20px; }
+  .fix { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .fix::before { content: "\2713"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .fix div { font-size: 14.5px; color: var(--ink2); }
+  .fix b { color: var(--ink); font-weight: 620; }
+  .fix .ref { margin-left: 6px; white-space: nowrap; }
+
+  .pipe { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .pipe-col { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .pipe-col.col-ready { background: var(--green-tint); border-top: 3px solid var(--green); }
+  .pipe-col.col-qa    { background: var(--amber-tint); border-top: 3px solid var(--amber); }
+  .pipe-col.col-dev   { background: var(--accent-tint); border-top: 3px solid var(--accent); }
+  .pipe-col h3 { display: flex; align-items: center; gap: 9px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; margin: 0 0 4px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .dot.g { background: var(--green); } .dot.a { background: var(--amber); } .dot.b { background: var(--accent); }
+  .pipe-col .cnt { font-family: var(--mono); color: var(--muted); font-weight: 400; margin-left: auto; font-size: 12px; }
+  .pipe-col ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .pipe-col li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink2); line-height: 1.45; }
+  .pipe-col li b { color: var(--ink); font-weight: 620; }
+
+  .numbers { display: grid; grid-template-columns: 300px 1fr; gap: 16px; margin-top: 22px; }
+  .stat-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
+  .stat { background: var(--accent-tint); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px 14px; }
+  .stat b { display: block; font-size: 27px; font-weight: 750; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .chart-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; }
+  .chart-card h3 { font-size: 14px; font-weight: 680; margin: 0 0 2px; }
+  .chart-card .sub { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+  .bar-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 12px; padding: 5px 0; }
+  .bar-label { font-size: 13px; color: var(--ink2); }
+  .bar-track { height: 16px; }
+  .bar { height: 16px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 3px; width: var(--w); transition: filter 0.15s; }
+  .bar-row:hover .bar { filter: brightness(1.15); }
+  .bar-val { font-family: var(--mono); font-size: 12px; color: var(--ink2); text-align: right; font-variant-numeric: tabular-nums; }
+  .chart-card details { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .chart-card summary { cursor: pointer; }
+  .chart-card table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+  .chart-card th, .chart-card td { text-align: left; padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+
+  .bug-line { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 14px; padding: 15px 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; color: var(--ink2); }
+  .bug-line b { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+  .foot { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 13px; }
+  .foot p { max-width: 84ch; margin: 0 0 8px; }
+  .draft-note { margin-top: 40px; padding: 16px 20px; border-radius: var(--radius);
+    background: var(--accent-tint); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    font-size: 14px; color: var(--ink2); }
+  .draft-note b { color: var(--ink); }
+
+  #tip { position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--ink); color: var(--ground); font-family: var(--mono); font-size: 12px;
+    padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+
+  dialog.feature { border: 0; border-radius: 14px; padding: 0;
+    width: min(680px, calc(100vw - 40px)); max-height: min(86vh, 900px);
+    background: var(--card); color: var(--ink);
+    box-shadow: 0 24px 70px -20px rgba(2, 8, 40, 0.55); }
+  dialog.feature::backdrop { background: rgba(3, 6, 28, 0.55); backdrop-filter: blur(3px); }
+  .dlg-head { position: sticky; top: 0;
+    background: linear-gradient(135deg, var(--accent-tint), var(--card));
+    border-bottom: 1px solid var(--line); padding: 22px 26px 16px;
+    display: flex; align-items: flex-start; gap: 16px; }
+  .dlg-head .tags { margin-bottom: 8px; }
+  .dlg-head h3 { font-size: 21px; font-weight: 720; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+  .dlg-close { margin-left: auto; flex-shrink: 0; background: var(--card); border: 1px solid var(--line);
+    border-radius: 50%; width: 34px; height: 34px; font-size: 16px; line-height: 1; color: var(--ink2); cursor: pointer; }
+  .dlg-close:hover { color: var(--ink); }
+  .dlg-body { padding: 10px 26px 24px; }
+  .dlg-block { margin-top: 18px; }
+  .dlg-block .lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--accent-text); display: block; margin-bottom: 6px; }
+  .dlg-block p { margin: 0; color: var(--ink2); font-size: 15px; }
+  .who { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .who li { display: flex; gap: 12px; align-items: baseline; font-size: 14.5px; color: var(--ink2); }
+  .who .aud { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; flex-shrink: 0; min-width: 84px; text-align: center; }
+  .aud.guest { background: var(--accent-soft); color: var(--accent-text); }
+  .aud.staff { background: var(--green-soft); color: var(--green); }
+  .aud.nevron { background: var(--amber-soft); color: var(--amber); }
+  .dlg-refs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .grid, .fixes, .numbers, .stat-stack { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: 1fr; }
+    .hero-card { grid-template-columns: 1fr; }
+    .hero-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+    .mast-no { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="mast-top">
+      <span>Nevron Platform · Team Digest</span>
+      <span>Published 4 December 2026 · Every second Friday</span>
+    </div>
+    <div class="mast-main">
+      <div>
+        <h1>What's new<br>on the platform</h1>
+        <p class="mast-sub">Everything the team shipped between <strong>20 November</strong> and <strong>4 December 2026</strong> — what it does, who it helps, and what’s coming next. In plain language.</p>
+      </div>
+      <div class="mast-no" aria-hidden="true">Nº11</div>
+    </div>
+    <div class="mast-kpis"><div class="mast-kpi"><b>175</b><span>updates delivered</span></div><div class="mast-kpi"><b>28</b><span>new features</span></div><div class="mast-kpi"><b>33</b><span>fixes</span></div><div class="mast-kpi"><b>6</b><span>platform areas touched</span></div></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">The big story</span><div class="rule"></div></div>
+    <div class="hero-card">
+      <div>
+        <div class="tags"><span class="chip surface">In-room TV</span><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>The TV welcome becomes a full arrival: pictures, videos and safety confirmations</h3>
+        <p>The welcome screen on the room TV did one thing: a greeting and one film. This cycle it became a <b>complete arrival moment</b> that hotels build themselves in the admin panel.</p><p>After the greeting the TV now plays a <b>sequence of pictures and videos</b> in the order the hotel drags them: for example a welcome video, then the spa, then the house rules. Each item has its own time, transition and a <b>“Can be skipped”</b> switch.</p><p>Any item can be marked <b>Safety</b>, for example the fire-escape video. A safety item cannot be skipped, and each guest <b>confirms by name</b> on the TV that they saw it. Reception sees who confirmed, and can download a <b>Safety report</b>.</p>
+        <div class="refs"><button class="more" data-f="tv-welcome-sequence-safety">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1677">PR #1677</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1695">PR #1695</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1709">PR #1709</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1722">PR #1722</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1752">PR #1752</a></div>
+      </div>
+      <div class="hero-side">
+        <ul><li>A live TV picture stays pinned above the editor, in three sizes or full screen, and updates as staff type</li><li>Reception can write a personal message for one stay; it replaces the standard greeting</li><li>A hotel can show a special screen to named guests (for example VIPs), ahead of the room-type screen</li><li>Guests &amp; Stays gets a “Safety confirmed” column; Rooms &amp; Devices shows which TVs have shown the welcome</li><li>Sites that move from Axon to Nevron Core keep their welcome screen: texts, pictures and videos come over</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">Guest app</span><div class="rule"></div></div>
+    <h2>Easier arrival, and branded apps that feel like the hotel&#x27;s own</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">Ships switched off</span></div>
+        <h3>Fast check-in can start with the guest&#x27;s email and a code</h3>
+        <p>A new way into <b>fast check-in</b>: the guest types their email, enters a <b>6-digit code</b> from their inbox, and the app finds their booking. At the end the guest is <b>already signed in</b>. It ships switched off until Nevron turns it on.</p>
+        <div class="refs"><button class="more" data-f="fast-checkin-email-code">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1769">PR #1769</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1714">PR #1714</a></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip qa">Merged</span></div>
+        <h3>One-hotel branded apps open straight on the hotel</h3>
+        <p>Branded apps made for one hotel (for example Cirus) now open <b>directly on the hotel's start screen</b>, without passing through a hidden list. A <b>My bookings</b> button sits on that screen, and the sign-in picture follows the app's own colours.</p>
+        <div class="refs"><button class="more" data-f="branded-home-hotel">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1745">PR #1745</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1740">PR #1740</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1738">PR #1738</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1751">PR #1751</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1741">PR #1741</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1747">PR #1747</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1746">PR #1746</a></div>
+      </article></div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">AI concierge</span><div class="rule"></div></div>
+    <h2>The chat lets code write the facts</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Website chat</span><span class="chip qa">Merged</span></div>
+        <h3>Diet answers, opening hours and directions are written by code, not guessed</h3>
+        <p>For a guest with an <b>allergy</b>, the chat answer is now built from the hotel's own data: one card per dish with its <b>diet signs and allergen symbols</b>. Every place card also shows <b>today's opening hours</b> and <b>how to get it</b>.</p>
+        <div class="refs"><button class="more" data-f="chat-facts-by-code">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1616">PR #1616</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1634">PR #1634</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1611">PR #1611</a></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="chip surface">Guest app</span><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>A “Talk to staff” card, and clearer answers about orders</h3>
+        <p>When a guest asks for a person, a <b>Talk to staff</b> card appears under the answer. One tap hands the chat to staff. Questions like “where is my order?” now get the fixed My Orders answer.</p>
+        <div class="refs"><button class="more" data-f="chat-talk-to-staff">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1656">PR #1656</a></div>
+      </article></div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">In-room TV</span><div class="rule"></div></div>
+    <h2>Ask guests a question on the room TV</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="chip surface">In-room TV</span><span class="chip surface">Admin panel</span><span class="chip qa">First part merged</span></div>
+        <h3>Guest prompts: staff send a short question to room TVs</h3>
+        <p>A new page, <b>Guest feedback &gt; Guest prompts</b>. Staff write a question with stars or their own answers, see it drawn as the TV will show it, and <b>send it now</b> to the whole property or to chosen rooms.</p>
+        <div class="refs"><button class="more" data-f="guest-prompts">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1770">PR #1770</a></div>
+      </article></div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">Admin panel</span><div class="rule"></div></div>
+    <h2>Help inside the Manager, and faster daily work</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>A Product guide for hotel staff, inside the Manager</h3>
+        <p>Every hotel now has <b>System &gt; Product guide</b>. Each article explains a part of the platform step by step, naming every button as the reader's own screen shows it, with pictures of what the guest sees.</p>
+        <div class="refs"><button class="more" data-f="product-guide">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1610">PR #1610</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1635">PR #1635</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1648">PR #1648</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1649">PR #1649</a></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>Catalogue items in a dense table that fills the screen</h3>
+        <p>The <b>Catalogs items</b> tab now shows items as a <b>compact table</b> that uses the whole window, with search, filters by column name, a category chip and a meter beside the tabs.</p>
+        <div class="refs"><button class="more" data-f="catalogs-table">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1669">PR #1669</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1719">PR #1719</a></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>AI content changes show what else they change, and Undo is exact</h3>
+        <p>When the Nevron AI plans a text change, the approver now sees <b>which other languages it re-translates</b> and how many hand-written translations it replaces. <b>Undo</b> puts back exactly what was there, in every language.</p>
+        <div class="refs"><button class="more" data-f="ai-changes-honest">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1668">PR #1668</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1655">PR #1655</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1717">PR #1717</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1681">PR #1681</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1654">PR #1654</a></div>
+      </article></div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">Integrations &amp; under the hood</span><div class="rule"></div></div>
+    <h2>Stronger connections and steadier TVs</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="tags"><span class="chip surface">Admin panel</span><span class="chip qa">Merged</span></div>
+        <h3>ChatGPT and Claude connections are signed and end honestly</h3>
+        <p>Hotel staff who connect their own <b>ChatGPT or Claude</b> to Nevron now see true states in <b>Manager &gt; AI connections</b>. A connection that nobody used for <b>30 days</b> ends by itself.</p>
+        <div class="refs"><button class="more" data-f="ai-connections">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1716">PR #1716</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1632">PR #1632</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1597">PR #1597</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1718">PR #1718</a></div>
+      </article>
+      <article class="card">
+        <div class="tags"><span class="chip surface">PMS Hub</span><span class="chip surface">In-room TV</span><span class="chip qa">Merged</span></div>
+        <h3>PMS syncs and TV boxes behave more reliably</h3>
+        <p>The <b>MEWS</b> connection never gets stuck when a hotel connects or disconnects, and its notices are never lost. Android <b>TV boxes keep one identity</b>, so they no longer appear twice.</p>
+        <div class="refs"><button class="more" data-f="pms-tv-reliability">Read more</button><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1667">PR #1667</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1666">PR #1666</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1607">PR #1607</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1630">PR #1630</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1737">PR #1737</a><a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1657">PR #1657</a></div>
+      </article></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">Also fixed</span><div class="rule"></div></div>
+    <h2>Smaller fixes worth knowing about</h2>
+    <div class="fixes"><div class="fix"><div><b>The guest form is shorter</b>: prefix, birthday and nationality are optional, and Edit guest opens on the first click. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1739">#1739</a></div></div><div class="fix"><div><b>Guest titles show as “Dr.”</b>, not the stored key “dr”. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1734">#1734</a></div></div><div class="fix"><div><b>The guest app works on old smart-TV browsers</b>, for example Samsung signage screens. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1671">#1671</a></div></div><div class="fix"><div><b>The room TV refreshes</b> when a stay starts or ends at hotels without a PMS. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1622">#1622</a></div></div><div class="fix"><div><b>Staff can open, list and delete past stays</b> again. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1623">#1623</a></div></div><div class="fix"><div><b>Media library search works</b> inside the picker window, and folder problems are fixed. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1720">#1720</a></div></div><div class="fix"><div><b>The hotel export download</b> no longer disappears before it is saved. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1758">#1758</a></div></div><div class="fix"><div><b>“Translate all”</b> and the background translation no longer overwrite each other. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1633">#1633</a></div></div><div class="fix"><div><b>The level-2 admin menu is quieter</b>, with entries aligned under their folder. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1606">#1606</a></div></div><div class="fix"><div><b>Demo hotels keep their home-screen rows in order</b>, also after a re-send. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1617">#1617</a></div></div><div class="fix"><div><b>Background jobs and feedback pages load faster</b>: they read the database once, not once per hotel or room. <a class="ref" href="https://github.com/NevronCore/nevron-core/pull/1631">#1631</a></div></div></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">Coming next</span><div class="rule"></div></div>
+    <h2>What's in the pipeline</h2>
+    <p class="sec-note">A snapshot of the board today — not everything here lands in the next edition.</p>
+    <div class="pipe">
+      <div class="pipe-col col-ready">
+        <h3><span class="dot g"></span>Merged this cycle<span class="cnt">4</span></h3>
+        <ul><li><b>TV welcome</b> sequence and safety confirmations</li><li><b>Product guide</b> in the Manager</li><li><b>Fast check-in by email</b> (switched off until Nevron turns it on)</li><li>61 features and fixes in total</li></ul>
+      </div>
+      <div class="pipe-col col-qa">
+        <h3><span class="dot a"></span>Being built in parts<span class="cnt">3</span></h3>
+        <ul><li><b>Guest prompts</b> on the room TV: admin page and Send now are in; the TV side follows</li><li><b>Fast check-in</b>: the remaining parts before the switch goes on</li><li><b>Cirus branded app</b>: first Android test build on preprod</li></ul>
+      </div>
+      <div class="pipe-col col-dev">
+        <h3><span class="dot b"></span>Planned (plans written this cycle)<span class="cnt">4</span></h3>
+        <ul><li><b>My Room on the room TV</b></li><li><b>Alarm announcements on room TVs</b> (emergency alerts)</li><li><b>Company sign-in</b> for staff beside the password</li><li><b>Operator console</b> logins</li></ul>
+      </div></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="eyebrow">The numbers</span><div class="rule"></div></div>
+    <h2>This cycle in figures</h2>
+    <div class="numbers">
+      <div class="stat-stack"><div class="stat"><b>175</b><span>PRs merged</span></div><div class="stat"><b>639</b><span>commits</span></div><div class="stat"><b>595k</b><span>lines touched</span></div><div class="stat"><b>2</b><span>contributors</span></div></div>
+      <div class="chart-card">
+        <h3>Where the work happened</h3>
+        <p class="sub">Lines of code touched per platform area, 20 November – 4 December</p>
+        <div class="bar-row" data-tip="242,476 lines · 1,907 files"><span class="bar-label">Backend</span><div class="bar-track"><div class="bar" style="--w:100.0%"></div></div><span class="bar-val">242.5k</span></div><div class="bar-row" data-tip="31,432 lines · 341 files"><span class="bar-label">Admin panel</span><div class="bar-track"><div class="bar" style="--w:13.0%"></div></div><span class="bar-val">31.4k</span></div><div class="bar-row" data-tip="16,137 lines · 141 files"><span class="bar-label">TV client</span><div class="bar-track"><div class="bar" style="--w:6.7%"></div></div><span class="bar-val">16.1k</span></div><div class="bar-row" data-tip="12,746 lines · 172 files"><span class="bar-label">Guest app</span><div class="bar-track"><div class="bar" style="--w:5.3%"></div></div><span class="bar-val">12.7k</span></div><div class="bar-row" data-tip="3,188 lines · 20 files"><span class="bar-label">PMS Hub</span><div class="bar-track"><div class="bar" style="--w:1.3%"></div></div><span class="bar-val">3.2k</span></div><div class="bar-row" data-tip="50 lines · 6 files"><span class="bar-label">Website chat</span><div class="bar-track"><div class="bar" style="--w:0.0%"></div></div><span class="bar-val">50</span></div>
+        <details>
+          <summary>View as table</summary>
+          <table><tr><th>Area</th><th>Lines touched</th><th>Files</th></tr><tr><td>Backend</td><td>242,476</td><td>1,907</td></tr><tr><td>Admin panel</td><td>31,432</td><td>341</td></tr><tr><td>TV client</td><td>16,137</td><td>141</td></tr><tr><td>Guest app</td><td>12,746</td><td>172</td></tr><tr><td>PMS Hub</td><td>3,188</td><td>20</td></tr><tr><td>Website chat</td><td>50</td><td>6</td></tr></table>
+        </details>
+      </div>
+    </div>
+    <div class="bug-line"><span>Top contributor by volume: <b>Aljaž Gračnar</b> (173 PRs)</span></div>
+  </section>
+
+  <div class="draft-note"><b>Generated automatically.</b> This edition was produced by the bi-weekly digest pipeline. Want something changed, added, or explained differently? Open Claude Code and say so — the edition will be regenerated.</div>
+
+  <footer class="foot">
+    <p><b>How this report is made:</b> merged pull requests and commits from the platform repository, rewritten in plain language. The Monday board snapshot was not available this cycle, so the pipeline is built from git alone and the bug counts are left out. “Lines touched” measures activity, not app size. About two thirds of this cycle's merges were internal: the tooling that builds features in planned parts, and the sales brief and its checks. They are not listed here. Two contributors this cycle — Aljaž Gračnar and Gregor Skok. The next edition is published on 18 December 2026.</p>
+    <p>Nevron Platform Digest · Nº 11 · published 4 December 2026</p>
+  </footer>
+</main>
+
+<div id="tip"></div>
+
+<dialog class="feature" id="featureDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-head">
+    <div>
+      <div class="tags" id="dlgTags"></div>
+      <h3 id="dlgTitle"></h3>
+    </div>
+    <button class="dlg-close" id="dlgClose" aria-label="Close">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="dlg-block"><span class="lbl">How it works</span><p id="dlgHow"></p></div>
+    <div class="dlg-block"><span class="lbl">What it's used for</span><p id="dlgUse"></p></div>
+    <div class="dlg-block"><span class="lbl">Who it helps</span><ul class="who" id="dlgWho"></ul></div>
+    <div class="dlg-refs" id="dlgRefs"></div>
+  </div>
+</dialog>
+
+<script>
+  var FEATURES = {
+  "tv-welcome-sequence-safety": {
+    "title": "The TV welcome becomes a full arrival: pictures, videos and safety confirmations",
+    "tags": [
+      [
+        "surface",
+        "In-room TV"
+      ],
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "In Dashboards &gt; Welcome screen, staff add pictures and videos from the media library to the Video step and drag them into order. Each item gets seconds (empty means automatic: a picture 10 seconds, a video to its end), a transition and a skip switch. One switch loops the whole sequence, unless an item is marked Safety. A safety item gets its own safety text. With “Show at every TV power-on” on, the welcome returns each time the TV is switched on. Older TVs that cannot play a sequence keep playing the first video.",
+    "use": "A resort must prove that every guest saw the fire-safety instructions. The hotel adds its evacuation video as a Safety item. Each guest confirms by name on the TV on arrival. At the end of the week, the duty manager downloads the Safety report from Guests &amp; Stays instead of collecting signatures at the desk.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "A warm, personal welcome with the hotel's own pictures and films, and important safety information they cannot miss."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "Marketing builds the arrival story without help; reception gets proof of safety confirmations without paper."
+      ],
+      [
+        "nevron",
+        "Nevron",
+        "A strong selling point for resorts and regulated properties, and an easier move for sites that come from Axon."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1677",
+        "https://github.com/NevronCore/nevron-core/pull/1677"
+      ],
+      [
+        "PR #1695",
+        "https://github.com/NevronCore/nevron-core/pull/1695"
+      ],
+      [
+        "PR #1709",
+        "https://github.com/NevronCore/nevron-core/pull/1709"
+      ],
+      [
+        "PR #1722",
+        "https://github.com/NevronCore/nevron-core/pull/1722"
+      ],
+      [
+        "PR #1752",
+        "https://github.com/NevronCore/nevron-core/pull/1752"
+      ]
+    ]
+  },
+  "fast-checkin-email-code": {
+    "title": "Fast check-in can start with the guest's email and a code",
+    "tags": [
+      [
+        "surface",
+        "Guest app"
+      ],
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Ships switched off"
+      ]
+    ],
+    "how": "The guest confirms their email with a code. Only then does the system look for their stay: a stay they already have, a PMS booking under that email, or a stay the hotel created. A hotel without a PMS can let guests register a stay themselves, with a daily limit. If a check-in cannot start, the guest sees one plain reason in their own language. The confirmation email gets a Sign in button that opens the same stay on any phone. In the admin panel, Stays shows “Self-registered” and “Needs a room” marks, and Analytics &gt; Guests shows the fast check-in funnel.",
+    "use": "A guest booked by phone and never got a stay number. Before arrival they open fast check-in, type their email, enter the code, fill in their details and land in the app signed in. Reception sees the stay marked Self-registered and assigns a room.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "No stay number to look for: an email they know and a code is enough."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "More guests finish check-in before arrival; the funnel shows where they stop."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1769",
+        "https://github.com/NevronCore/nevron-core/pull/1769"
+      ],
+      [
+        "PR #1714",
+        "https://github.com/NevronCore/nevron-core/pull/1714"
+      ]
+    ]
+  },
+  "branded-home-hotel": {
+    "title": "One-hotel branded apps open straight on the hotel",
+    "tags": [
+      [
+        "surface",
+        "Guest app"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "When the app starts on a phone that remembers its home hotel, it goes straight to the hotel's Guest / Visitor screen, which appears sooner. The app logo stays until that screen is drawn, so nothing flashes. Reopening the app during a stay goes straight to the dashboard. The menu's way back returns to the hotel's start screen. On Android, the first start-up screen now shows a sharp logo.",
+    "use": "A guest opens the Cirus app for the second time. It goes straight to the hotel, with their booking under My bookings, and the whole app looks like Cirus from the first second.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "A faster start and an app that looks and behaves like the hotel's own."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "Their own app feels finished, which matters in store reviews."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1745",
+        "https://github.com/NevronCore/nevron-core/pull/1745"
+      ],
+      [
+        "PR #1740",
+        "https://github.com/NevronCore/nevron-core/pull/1740"
+      ],
+      [
+        "PR #1738",
+        "https://github.com/NevronCore/nevron-core/pull/1738"
+      ],
+      [
+        "PR #1751",
+        "https://github.com/NevronCore/nevron-core/pull/1751"
+      ],
+      [
+        "PR #1741",
+        "https://github.com/NevronCore/nevron-core/pull/1741"
+      ],
+      [
+        "PR #1747",
+        "https://github.com/NevronCore/nevron-core/pull/1747"
+      ],
+      [
+        "PR #1746",
+        "https://github.com/NevronCore/nevron-core/pull/1746"
+      ]
+    ]
+  },
+  "chat-facts-by-code": {
+    "title": "Diet answers, opening hours and directions are written by code, not guessed",
+    "tags": [
+      [
+        "surface",
+        "Guest app"
+      ],
+      [
+        "surface",
+        "Website chat"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "When a guest names an allergy and asks about food, the system picks the dishes, shows their marks and adds one staff sentence. A dish that conflicts with the allergy is never shown. When nothing fits, the guest gets the hotel's own places and the menu link. Opening hours are worked out from the place's hours and the hotel's time zone, with an open or closed dot. The hotel's phone, email and address from Settings appear as a contact box. The website chat and messaging channels get the same facts as text, and staff see the same lines in the Manager's conversation view.",
+    "use": "A guest with a gluten intolerance asks “what can I have for dinner?”. The chat shows three dishes with their marks, the restaurant's hours tonight and “Please ask our staff”, and never shows the pasta with wheat.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "Answers they can trust, with the facts they need on one card."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "Fewer wrong promises from the AI; the facts come from what staff entered."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1616",
+        "https://github.com/NevronCore/nevron-core/pull/1616"
+      ],
+      [
+        "PR #1634",
+        "https://github.com/NevronCore/nevron-core/pull/1634"
+      ],
+      [
+        "PR #1611",
+        "https://github.com/NevronCore/nevron-core/pull/1611"
+      ]
+    ]
+  },
+  "chat-talk-to-staff": {
+    "title": "A “Talk to staff” card, and clearer answers about orders",
+    "tags": [
+      [
+        "surface",
+        "Guest app"
+      ],
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "The card shows only when hand-over to staff is allowed and not already on. After a tap it shows “request sent”. The chat also knows which My Room requests a guest cannot make right now, so a visitor without a stay is no longer told to use the app for a room request. Analytics &gt; Chatbot gets a tile for how often the card is shown and used.",
+    "use": "A guest writes “can I speak to someone?”. The card appears, the guest taps it, and reception picks up the conversation in the Manager.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "A clear way to reach a person, without hunting for a button."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "They see how often guests want a human, and the AI stops sending visitors the wrong way."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1656",
+        "https://github.com/NevronCore/nevron-core/pull/1656"
+      ]
+    ]
+  },
+  "guest-prompts": {
+    "title": "Guest prompts: staff send a short question to room TVs",
+    "tags": [
+      [
+        "surface",
+        "In-room TV"
+      ],
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "First part merged"
+      ]
+    ],
+    "how": "The editor has three parts: the question, the answers and the behaviour, with translations and buttons that insert the guest's name or room. Before sending, staff see how many rooms the question will reach and why some will not. After sending, a Delivery page shows each room: sent, received, shown and answered, with the guest's answer. Nevron switches the feature on per hotel; it is off by default. The TV side and scheduled sends follow in the next parts.",
+    "use": "On the second evening of a conference, the event manager asks every room “How was today's programme?” with five stars, and reads the answers on the Delivery page the same night.",
+    "who": [
+      [
+        "guest",
+        "Guests",
+        "Give feedback with the TV remote, without an app or a form."
+      ],
+      [
+        "staff",
+        "Hotels",
+        "Quick, targeted questions with a live view of who answered."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1770",
+        "https://github.com/NevronCore/nevron-core/pull/1770"
+      ]
+    ]
+  },
+  "product-guide": {
+    "title": "A Product guide for hotel staff, inside the Manager",
+    "tags": [
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "The guide is built from the same source as Nevron's Product Brief, without the sales parts. It covers selling and ordering, guests and stays, the room TV and screens, and the rest of the hotel features. A Slovenian Manager opens the Slovenian guide; any other language gets English. Every staff member sees it, also with few permissions. It holds nothing that only Nevron or Global Admin can see or change.",
+    "use": "A new receptionist must set up a menu in Catalogues. They open Product guide &gt; Catalogues and menus and follow the steps, without calling Nevron support.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "Answers in the product itself, in their language, always up to date."
+      ],
+      [
+        "nevron",
+        "Nevron",
+        "Fewer support questions, and one source for sales and help texts."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1610",
+        "https://github.com/NevronCore/nevron-core/pull/1610"
+      ],
+      [
+        "PR #1635",
+        "https://github.com/NevronCore/nevron-core/pull/1635"
+      ],
+      [
+        "PR #1648",
+        "https://github.com/NevronCore/nevron-core/pull/1648"
+      ],
+      [
+        "PR #1649",
+        "https://github.com/NevronCore/nevron-core/pull/1649"
+      ]
+    ]
+  },
+  "catalogs-table": {
+    "title": "Catalogue items in a dense table that fills the screen",
+    "tags": [
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "Instead of large cards, each item is one row. Staff search by name, filter each column, and see more items at once without scrolling.",
+    "use": "A restaurant manager with 200 dishes finds every dessert without an allergen mark in a few seconds, and fixes them one after another.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "Large menus are much faster to check and edit."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1669",
+        "https://github.com/NevronCore/nevron-core/pull/1669"
+      ],
+      [
+        "PR #1719",
+        "https://github.com/NevronCore/nevron-core/pull/1719"
+      ]
+    ]
+  },
+  "ai-changes-honest": {
+    "title": "AI content changes show what else they change, and Undo is exact",
+    "tags": [
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "Each step on the plan page shows a short line, for example “Also re-translates 7 languages. Replaces 2 hand-written translations.”, before anyone approves. The AI now reads every text it can change before changing it. Undo plans are listed in AI activity, and a second Undo is no longer refused.",
+    "use": "A manager asks the AI to shorten the spa description. Before approving, they see it would replace their hand-written German text, so they approve only the English change.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "No surprises in other languages, and a safe way back."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1668",
+        "https://github.com/NevronCore/nevron-core/pull/1668"
+      ],
+      [
+        "PR #1655",
+        "https://github.com/NevronCore/nevron-core/pull/1655"
+      ],
+      [
+        "PR #1717",
+        "https://github.com/NevronCore/nevron-core/pull/1717"
+      ],
+      [
+        "PR #1681",
+        "https://github.com/NevronCore/nevron-core/pull/1681"
+      ],
+      [
+        "PR #1654",
+        "https://github.com/NevronCore/nevron-core/pull/1654"
+      ]
+    ]
+  },
+  "ai-connections": {
+    "title": "ChatGPT and Claude connections are signed and end honestly",
+    "tags": [
+      [
+        "surface",
+        "Admin panel"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "When someone disconnects inside ChatGPT or Claude, the app does not tell Nevron. Now a sign-in connection that its app has not used for 30 days counts as ended, everywhere at once, and a nightly clean-up closes it with the reason written down. ChatGPT and Claude also sign in with their own published, signed identity, so Nevron knows which app is calling. The table of AI apps, a hotelier guide (English and Slovenian) and the listing pack are ready.",
+    "use": "A manager connected Claude in October and stopped using it. In December the list shows the connection as ended, not “Active”, and the hotel's data is no longer reachable through it.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "A truthful list of what can reach their data."
+      ],
+      [
+        "nevron",
+        "Nevron",
+        "Safer connections and the material needed for the app listings."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1716",
+        "https://github.com/NevronCore/nevron-core/pull/1716"
+      ],
+      [
+        "PR #1632",
+        "https://github.com/NevronCore/nevron-core/pull/1632"
+      ],
+      [
+        "PR #1597",
+        "https://github.com/NevronCore/nevron-core/pull/1597"
+      ],
+      [
+        "PR #1718",
+        "https://github.com/NevronCore/nevron-core/pull/1718"
+      ]
+    ]
+  },
+  "pms-tv-reliability": {
+    "title": "PMS syncs and TV boxes behave more reliably",
+    "tags": [
+      [
+        "surface",
+        "PMS Hub"
+      ],
+      [
+        "surface",
+        "In-room TV"
+      ],
+      [
+        "qa",
+        "Merged"
+      ]
+    ],
+    "how": "A full PMS sync now finishes only when every batch is stored, cuts over-long values instead of losing the guest, and no longer checks out departed guests again on every sync. An Android TV box first reports a temporary ID and later its real one; the system now links both to the same TV, keeps its room, and shows one Identifier column. A hotel cannot claim another hotel's box by typing its ID.",
+    "use": "After a power cut, a box in room 214 restarts with a new temporary ID. It stays linked to room 214 instead of appearing as a new, unassigned TV.",
+    "who": [
+      [
+        "staff",
+        "Hotels",
+        "Fewer stray TVs and no missing guests after a sync."
+      ],
+      [
+        "nevron",
+        "Nevron",
+        "Fewer support cases, and progress toward MEWS certification."
+      ]
+    ],
+    "refs": [
+      [
+        "PR #1667",
+        "https://github.com/NevronCore/nevron-core/pull/1667"
+      ],
+      [
+        "PR #1666",
+        "https://github.com/NevronCore/nevron-core/pull/1666"
+      ],
+      [
+        "PR #1607",
+        "https://github.com/NevronCore/nevron-core/pull/1607"
+      ],
+      [
+        "PR #1630",
+        "https://github.com/NevronCore/nevron-core/pull/1630"
+      ],
+      [
+        "PR #1737",
+        "https://github.com/NevronCore/nevron-core/pull/1737"
+      ],
+      [
+        "PR #1657",
+        "https://github.com/NevronCore/nevron-core/pull/1657"
+      ]
+    ]
+  }
+};
+
+  (function () {
+    var dlg = document.getElementById('featureDialog');
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    function open(id) {
+      var f = FEATURES[id];
+      if (!f) return;
+      document.getElementById('dlgTitle').textContent = f.title;
+      document.getElementById('dlgHow').textContent = f.how;
+      document.getElementById('dlgUse').textContent = f.use;
+      document.getElementById('dlgTags').innerHTML = f.tags.map(function (t) {
+        return '<span class="chip ' + esc(t[0]) + '">' + esc(t[1]) + '</span>';
+      }).join('');
+      document.getElementById('dlgWho').innerHTML = f.who.map(function (w) {
+        return '<li><span class="aud ' + esc(w[0]) + '">' + esc(w[1]) + '</span><span>' + esc(w[2]) + '</span></li>';
+      }).join('');
+      document.getElementById('dlgRefs').innerHTML = f.refs.map(function (r) {
+        return '<a class="ref" href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a>';
+      }).join('');
+      dlg.showModal();
+    }
+    document.querySelectorAll('.more[data-f]').forEach(function (btn) {
+      btn.addEventListener('click', function () { open(btn.getAttribute('data-f')); });
+    });
+    document.getElementById('dlgClose').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    var tip = document.getElementById('tip');
+    document.querySelectorAll('.bar-row[data-tip]').forEach(function (row) {
+      row.addEventListener('mousemove', function (e) {
+        tip.textContent = row.getAttribute('data-tip');
+        tip.style.display = 'block';
+        tip.style.left = (e.clientX + 14) + 'px';
+        tip.style.top = (e.clientY - 30) + 'px';
+      });
+      row.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    });
+  })();
+
+</script>
+</body>
+</html>
